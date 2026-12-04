@@ -1,0 +1,121 @@
+.hero {
+  min-height: auto;
+  padding-block: calc(var(--header-h) + clamp(3rem, 7vw, 7rem)) clamp(3rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+.hero__inner {
+  grid-template-columns: 1fr minmax(0, .92fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.discipline, .plate-caption small {
+  color: var(--accent);
+  font: 600 .84rem/1.5 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.discipline { margin: 0 0 1.35rem; }
+.hero h1, .cv-paper h2 {
+  font: 500 clamp(3.1rem, 6.3vw, 5.8rem)/1 Georgia, "Songti SC", serif;
+  letter-spacing: -.055em;
+}
+.hero__cn { margin-top: .6rem; font-size: 1.05rem; }
+.hero .avatar { width: clamp(4rem, 7vw, 6rem); }
+.hero__lede { font-size: 1.05rem; line-height: 1.65; }
+.hero__meta { justify-content: space-between; gap: .75rem; }
+.stat { flex: none; }
+.stat__label { font-size: .76rem; letter-spacing: .035em; }
+.nav__num, .sec-head__idx { display: none; }
+.sec-head h2 { font-family: Georgia, "Songti SC", serif; font-weight: 500; }
+.research-plate {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.plate-image {
+  display: grid;
+  place-items: center;
+  background-color: #101d20;
+  background-image: radial-gradient(#475f60 1px, transparent 1px);
+  background-size: 15px 15px;
+  aspect-ratio: 1.65;
+}
+.reconstruction {
+  width: min(90%, 360px);
+  aspect-ratio: 1.42;
+  background: url("../img/iros2026.webp") left top / 400% auto no-repeat;
+  mix-blend-mode: screen;
+}
+.plate-caption {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1.25rem 1.4rem;
+  color: var(--ink-2);
+  font-size: .9rem;
+}
+.plate-caption strong {
+  display: block;
+  margin: .3rem 0;
+  font: 600 1.8rem/1.1 var(--font-display);
+  color: var(--ink);
+}
+.plate-link { color: var(--accent); white-space: nowrap; text-decoration: underline; text-underline-offset: .25em; }
+.research-plate:hover { border-color: var(--accent); }
+body:has(.cv[open]) { overflow: hidden; }
+.cv {
+  position: fixed;
+  inset: 0;
+  width: min(48rem, 96vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.cv::backdrop { background: rgb(5 12 18 / 75%); }
+.cv-tools {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.cv-tools a { margin-right: auto; color: var(--accent); }
+.cv-tools button { font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); padding: .3em .65em; border-radius: .4em; }
+.cv-paper { padding: clamp(1.2rem, 5vw, 3.5rem); }
+.cv-paper header a { color: var(--ink-2); }
+.cv-paper h2 { margin: 0 0 .75rem; font-size: 3rem; }
+.cv-paper h2 small { font: 500 1rem var(--font-body); letter-spacing: .1em; }
+.cv-paper section { margin-top: 2rem; }
+.cv-paper section > h3 { border-bottom: 1px solid var(--line-strong); padding-bottom: .5rem; color: var(--accent); }
+.cv-entry { margin: 1rem 0; }
+.cv-entry h3 { font-size: 1.05rem; }
+.cv-entry .tl__period { color: var(--ink-2); }
+.cv-entry .tl__desc { font-size: .95rem; }
+@media (max-width: 760px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .plate-image { aspect-ratio: 2.2; overflow: hidden; }
+  .reconstruction { width: 62%; }
+}
+@media print {
+  body:has(.cv[open]) { overflow: visible; background: white; }
+  body:has(.cv[open]) > :not(.cv), .cv-tools { display: none !important; }
+  .cv[open] {
+    position: static; width: 100%; max-width: none; max-height: none; overflow: visible;
+    border: 0; background: white; color: black; margin: 0; border-radius: 0;
+    --ink: black; --ink-2: #222; --ink-3: #444; --accent: #14524f; --line-strong: #888;
+  }
+  .cv::backdrop { background: transparent; }
+  .cv-paper { padding: 0; }
+  .cv-paper section > h3 { break-after: avoid; }
+  .cv-entry { break-inside: avoid; }
+}

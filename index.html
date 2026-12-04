@@ -31,6 +31,7 @@
     <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/portfolio.css" />
 
     <script>
       // Resolve theme + language before first paint to avoid any flash.
@@ -118,14 +119,9 @@
     <main id="main">
       <!-- ================= HERO ================= -->
       <section class="hero" id="top">
-        <div class="hero__bg" aria-hidden="true">
-          <div class="hero__grid"></div>
-          <div class="hero__glow"></div>
-          <canvas id="stars"></canvas>
-        </div>
-
         <div class="wrap hero__inner">
           <div class="hero__text">
+            <p class="discipline"><span lang="en">Robotics research</span><span lang="zh">机器人研究</span></p>
             <div class="hero__id">
               <div class="avatar">
                 <img
@@ -162,11 +158,8 @@
                 <span lang="en">Explore projects</span><span lang="zh">看看项目</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
               </a>
-              <a class="btn btn--ghost" href="mailto:wuyike1122@outlook.com">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 13l9-5.5M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" /></svg>
-                <span lang="en">Get in touch</span><span lang="zh">联系我</span>
-              </a>
-              <a class="btn btn--ghost" href="assets/cv.pdf" download="Yike-Wu-CV.pdf" target="_blank" rel="noopener">
+
+              <a id="openCV" class="btn btn--ghost" href="assets/cv.pdf" download="Yike-Wu-CV.pdf" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 10 12 14.5 16.5 10M5 20h14" /></svg>
                 <span lang="en">Download CV</span><span lang="zh">下载简历</span>
               </a>
@@ -187,6 +180,17 @@
               </div>
             </div>
           </div>
+          <a class="research-plate" href="projects/refinenet.html">
+            <div class="plate-image" aria-hidden="true">
+              <div class="reconstruction"></div>
+            </div>
+            <div class="plate-caption">
+              <div><small>IROS 2026</small><strong>RefineNet</strong>
+                <span lang="en">Air–ground collaborative reconstruction</span><span lang="zh">空地协同三维重建</span>
+              </div>
+              <span class="plate-link"><span lang="en">View project</span><span lang="zh">查看项目</span></span>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -683,7 +687,7 @@
           </header>
 
           <ol class="timeline">
-            <li class="tl-item" data-reveal>
+            <li class="tl-item" data-cv-section="positions" data-reveal>
               <span class="tl__period">2026.04 — <span lang="en">now</span><span lang="zh">至今</span></span>
               <div>
                 <h3 class="tl__org"><span lang="en">X Square Robot</span><span lang="zh">自变量机器人</span></h3>
@@ -696,7 +700,7 @@
               </div>
             </li>
 
-            <li class="tl-item" data-reveal style="--d: 60ms">
+            <li class="tl-item" data-cv-section="positions" data-reveal style="--d: 60ms">
               <span class="tl__period">2025.09 — 2025.12</span>
               <div>
                 <h3 class="tl__org"><span lang="en">Meituan · Drone Business Department</span><span lang="zh">美团 · 无人机业务部</span></h3>
@@ -709,11 +713,11 @@
               </div>
             </li>
 
-            <li class="tl-item" data-reveal style="--d: 120ms">
+            <li class="tl-item" data-cv-section="education" data-reveal style="--d: 120ms">
               <span class="tl__period">2024.09 — 2027.03</span>
               <div>
                 <h3 class="tl__org"><span lang="en">Harbin Institute of Technology, Shenzhen</span><span lang="zh">哈尔滨工业大学（深圳）</span></h3>
-                <p class="tl__role"><span lang="en">M.Sc. · Control Science and Engineering</span><span lang="zh">硕士 · 控制科学与工程</span></p>
+                <p class="tl__role"><span lang="en">M.Sc. candidate · Control Science and Engineering</span><span lang="zh">硕士在读 · 控制科学与工程</span></p>
                 <ul class="tl__desc">
                   <li><span lang="en">Coursework: mobile robot navigation, motion control, convex optimization and optimal control, optimal estimation, linear systems.</span><span lang="zh">主修：移动机器人导航、运动控制、凸优化与最优控制、最优估计、线性系统理论。</span></li>
                   <li><span lang="en">Air-ground collaborative perception: cross-view depth completion, active reconstruction, navigation.</span><span lang="zh">空地协同感知：跨视角深度补全、主动重建、导航。</span></li>
@@ -721,7 +725,7 @@
               </div>
             </li>
 
-            <li class="tl-item" data-reveal style="--d: 180ms">
+            <li class="tl-item" data-cv-section="education" data-reveal style="--d: 180ms">
               <span class="tl__period">2020.09 — 2024.06</span>
               <div>
                 <h3 class="tl__org"><span lang="en">South China University of Technology</span><span lang="zh">华南理工大学</span></h3>
@@ -817,6 +821,23 @@
       <span id="toastText"></span>
     </div>
 
+    <dialog class="cv" id="cvReader" aria-labelledby="cvTitle">
+      <div class="cv-tools">
+        <a href="assets/cv.pdf" download="Yike-Wu-CV.pdf"><span lang="en">Download original PDF</span><span lang="zh">下载原版 PDF</span></a>
+        <button type="button" id="cvPrint"><span lang="en">Print</span><span lang="zh">打印</span></button>
+        <form method="dialog"><button><span lang="en">Close</span><span lang="zh">关闭</span></button></form>
+      </div>
+      <article class="cv-paper">
+        <header><p class="discipline" id="cvTitle"><span lang="en">Academic CV</span><span lang="zh">学术简历</span></p>
+          <h2>Yike Wu <small>吴逸坷</small></h2>
+          <a href="mailto:wuyike1122@outlook.com">wuyike1122@outlook.com</a>
+        </header>
+        <section><h3><span lang="en">Education</span><span lang="zh">教育背景</span></h3><div id="cvEducation"></div></section>
+        <section><h3><span lang="en">Research internships</span><span lang="zh">科研实习</span></h3><div id="cvPositions"></div></section>
+        <section><h3><span lang="en">Selected publications</span><span lang="zh">代表论文</span></h3><div id="cvPapers"></div></section>
+      </article>
+    </dialog>
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/cv.js" defer></script>
   </body>
 </html>
