@@ -68,21 +68,9 @@
 .memory-table-wrap .tool-table { table-layout: fixed; overflow-wrap: anywhere; }
 .memory-table-wrap thead th:first-child { width: 24%; }
 
-.sys-figure { margin: 1.5rem 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .85rem; background: var(--bg-2); }
-.sys-figure figcaption { font: 600 clamp(1.15rem, 2vw, 1.5rem)/1.4 var(--font-display); margin-bottom: 1.25rem; }
-.sys-stage { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0,1fr); gap: .9rem; padding-bottom: 1.8rem; }
-.sys-stage:not(:last-of-type)::after { content: "↓"; position: absolute; left: calc(50% + 3.75rem); bottom: .15rem; color: var(--accent); font-size: 1.15rem; }
-.sys-label { padding-top: .7rem; color: var(--accent); font-size: .9rem; font-weight: 650; }
-.sys-nodes { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: .65rem; }
-.sys-node { padding: .75rem; border-radius: .45rem; background: var(--surface); border-top: 2px solid var(--accent); }
-.sys-node p { margin-top: .3rem; color: var(--ink-2); font-size: .93rem; }
-.sys-loop { display: flex; align-items: baseline; gap: .7rem; border-top: 1px solid var(--line); padding-top: .9rem; color: var(--ink-2); }
-.sys-loop b { color: var(--accent); font-size: 1.45rem; }
+.architecture-figure { margin: 1.5rem 0; }
+.architecture-figure figcaption { margin-bottom: .7rem; font-weight: 650; }
+.architecture-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .6rem; }
+.architecture-figure a span { display: inline-block; margin-top: .5rem; color: var(--accent); text-decoration: underline; font-size: .9rem; }
 .rsi-demo { margin-block: 1.5rem; }
 .rsi-demo video { aspect-ratio: 1844/930; }
-@media (max-width: 740px) {
-  .sys-stage { grid-template-columns: 1fr; gap: .35rem; }
-  .sys-stage:not(:last-of-type)::after { left: 50%; }
-  .sys-nodes { grid-auto-flow: row; }
-  .sys-label { padding-top: 0; }
-}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="925" height="681" viewBox="0 0 925 681" role="img" aria-labelledby="title" xml:lang="en"><title id="title">RSI: diagnose, fork, replay and select</title><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#152641}.n{font-size:17px;font-weight:650}.sub{font-size:13px;fill:#435671}.label{font-size:14px;font-weight:500;paint-order:stroke;stroke:#f8faff;stroke-width:5px;stroke-linejoin:round}.wire{stroke:#435c80;stroke-width:1.8;fill:none}.back{stroke:#3055b6;stroke-dasharray:6 4}.source,.module,.store,.gate{stroke-width:1.7}.source{fill:#e2eafa;stroke:#5572a0}.module{fill:#fff;stroke:#607795}.store{fill:#e6f1f0;stroke:#3a726f}.gate{fill:#fff2d9;stroke:#a3752d}</style><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#435c80" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#3055b6" d="M0 0L10 5L0 10Z"/></marker>
+</defs><rect width="100%" height="100%" fill="#f8faff"/>
+<path class="wire" d="M458 72V105" marker-end="url(#arrow)"/><text x="458" y="94" class="label">read step, receipt and observation</text>
+<path class="wire" d="M342 143H244V245" marker-end="url(#arrow)"/><text x="247" y="132" class="label">incorrect tool result</text>
+<path class="wire" d="M574 143H673V245" marker-end="url(#arrow)"/><text x="676" y="132" class="label">incorrect next action</text>
+<path class="wire" d="M244 300V339H407V377" marker-end="url(#arrow)"/><text x="277" y="330" class="label">candidate tool version</text>
+<path class="wire" d="M673 300V339H510V377" marker-end="url(#arrow)"/><text x="649" y="330" class="label">candidate skill version</text>
+<path class="wire" d="M240 405H344" marker-end="url(#arrow)"/><text x="290" y="394" class="label">read</text>
+<path class="wire" d="M458 432V471" marker-end="url(#arrow)"/><text x="458" y="457" class="label">compare outputs + traces</text>
+<path class="wire" d="M345 509H244V599" marker-end="url(#arrow)"/><text x="242" y="499" class="label">fails or regresses</text>
+<path class="wire" d="M571 509H673V599" marker-end="url(#arrow)"/><text x="692" y="499" class="label">fix verified; checks pass</text>
+<path class="wire back" d="M137 628H44V143H341" marker-end="url(#back)"/><text x="162" y="173" class="label">counterexample → diagnosis</text>
+<rect class="source" x="348.0" y="18" width="220" height="54" rx="5"/><text x="458" y="50" class="n">Failed task episode</text>
+<path class="gate" d="M458 107l116.0 36 -116.0 36 -116.0 -36z"/><text x="458" y="148" class="n">Locate first divergence</text>
+<rect class="module" x="139.0" y="246" width="210" height="54" rx="5"/><text x="244" y="274" class="n">Change tool</text><text x="244" y="291" class="sub">Adapter or receipt contract</text>
+<rect class="module" x="568.0" y="246" width="210" height="54" rx="5"/><text x="673" y="274" class="n">Change skill</text><text x="673" y="291" class="sub">Sequence, retry or stop</text>
+<rect class="module" x="345.5" y="378" width="225" height="54" rx="5"/><text x="458" y="410" class="n">Replay executor</text>
+<path class="store" d="M50.0 386c0 -11 190 -11 190 0v38c0 11 -190 11 -190 0z M50.0 386c0 11 190 11 190 0"/><text x="145" y="406" class="n">Frozen inputs</text><text x="145" y="423" class="sub">Scene · cases · baseline</text>
+<path class="gate" d="M458 473l112.5 36 -112.5 36 -112.5 -36z"/><text x="458" y="514" class="n">Version selection</text>
+<path class="store" d="M137.0 608c0 -11 214 -11 214 0v38c0 11 -214 11 -214 0z M137.0 608c0 11 214 11 214 0"/><text x="244" y="632" class="n">Keep incumbent</text>
+<path class="store" d="M566.0 608c0 -11 214 -11 214 0v38c0 11 -214 11 -214 0z M566.0 608c0 11 214 11 214 0"/><text x="673" y="632" class="n">Retain candidate</text>
+</svg>

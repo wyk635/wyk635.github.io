@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="925" height="680" viewBox="0 0 925 680" role="img" aria-labelledby="title" xml:lang="zh"><title id="title">WorldMem：读写路径与证据关联</title><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#152641}.n{font-size:17px;font-weight:650}.sub{font-size:13px;fill:#435671}.label{font-size:14px;font-weight:500;paint-order:stroke;stroke:#f8faff;stroke-width:5px;stroke-linejoin:round}.wire{stroke:#435c80;stroke-width:1.8;fill:none}.back{stroke:#3055b6;stroke-dasharray:6 4}.source,.module,.store,.gate{stroke-width:1.7}.source{fill:#e2eafa;stroke:#5572a0}.module{fill:#fff;stroke:#607795}.store{fill:#e6f1f0;stroke:#3a726f}.gate{fill:#fff2d9;stroke:#a3752d}</style><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#435c80" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#3055b6" d="M0 0L10 5L0 10Z"/></marker>
+</defs><rect width="100%" height="100%" fill="#f8faff"/>
+<path class="wire" d="M140 84V156" marker-end="url(#arrow)"/><text x="140" y="123" class="label">写入地图版本</text>
+<path class="wire" d="M440 84V156" marker-end="url(#arrow)"/><text x="440" y="123" class="label">写入观测与覆盖</text>
+<path class="wire" d="M730 84V156" marker-end="url(#arrow)"/><text x="730" y="123" class="label">写入调用与回执</text>
+<path class="wire" d="M634 186H537" marker-end="url(#arrow)"/><text x="585" y="144" class="label">按观测编号关联</text>
+<path class="wire" d="M140 211V253H219V298" marker-end="url(#arrow)"/><text x="178" y="244" class="label">读取空间锚点</text>
+<path class="wire" d="M440 211V253H332V298" marker-end="url(#arrow)"/><text x="402" y="244" class="label">读取现场证据</text>
+<path class="wire" d="M275 353V417" marker-end="url(#arrow)"/><text x="274" y="389" class="label">写入带版本的状态</text>
+<path class="wire" d="M385 447H452V519" marker-end="url(#arrow)"/><text x="463" y="437" class="label">读取状态与变化</text>
+<path class="wire" d="M730 211V345H538V519" marker-end="url(#arrow)"/><text x="647" y="335" class="label">读取步骤与历史结果</text>
+<path class="wire" d="M168 547H390" marker-end="url(#arrow)"/><text x="279" y="536" class="label">读取适用规则</text>
+<path class="wire" d="M593 547H641" marker-end="url(#arrow)"/>
+<path class="wire back" d="M730 574V611H868V56H830" marker-end="url(#back)"/><text x="794" y="602" class="label">下发下一次调用</text>
+<path class="wire back" d="M492 574V650H900V242H783V211" marker-end="url(#back)"/><text x="689" y="640" class="label">回写实际采用的记忆</text>
+<rect class="source" x="10" y="337" width="145" height="46" rx="5"/><text class="sub" x="82" y="365">已批准规则包</text><path class="wire" d="M82 383V518" marker-end="url(#arrow)"/><text class="label" x="86" y="492">同步规则与技能版本</text>
+<rect class="source" x="45.0" y="30" width="190" height="54" rx="5"/><text x="140" y="62" class="n">地图发布</text>
+<rect class="source" x="345.0" y="30" width="190" height="54" rx="5"/><text x="440" y="62" class="n">在线感知</text>
+<rect class="source" x="631.0" y="30" width="198" height="54" rx="5"/><text x="730" y="62" class="n">工具执行</text>
+<path class="store" d="M42.0 165c0 -11 196 -11 196 0v38c0 11 -196 11 -196 0z M42.0 165c0 11 196 11 196 0"/><text x="140" y="185" class="n">场景图</text><text x="140" y="202" class="sub">房间 · 物体 · 空间关系</text>
+<path class="store" d="M344.0 165c0 -11 192 -11 192 0v38c0 11 -192 11 -192 0z M344.0 165c0 11 192 11 192 0"/><text x="440" y="185" class="n">观测证据</text><text x="440" y="202" class="sub">观测编号 · 覆盖范围</text>
+<path class="store" d="M632.0 165c0 -11 196 -11 196 0v38c0 11 -196 11 -196 0z M632.0 165c0 11 196 11 196 0"/><text x="730" y="185" class="n">任务记忆</text><text x="730" y="202" class="sub">任务回合 · 步骤 · 调用</text>
+<rect class="module" x="165.0" y="299" width="220" height="54" rx="5"/><text x="275" y="331" class="n">实体关联与状态解释</text>
+<path class="store" d="M165.0 427c0 -11 220 -11 220 0v38c0 11 -220 11 -220 0z M165.0 427c0 11 220 11 220 0"/><text x="275" y="447" class="n">世界状态</text><text x="275" y="464" class="sub">实体 · 关系 · 状态时间段</text>
+<path class="store" d="M12.5 528c0 -11 155 -11 155 0v38c0 11 -155 11 -155 0z M12.5 528c0 11 155 11 155 0"/><text x="90" y="548" class="n">生效规则包</text><text x="90" y="565" class="sub">经验规则 · 技能</text>
+<rect class="module" x="391.0" y="520" width="202" height="54" rx="5"/><text x="492" y="552" class="n">WorldMem 查询层</text>
+<rect class="source" x="642.5" y="520" width="175" height="54" rx="5"/><text x="730" y="552" class="n">Agent 决策</text>
+</svg>

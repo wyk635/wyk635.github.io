@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="925" height="680" viewBox="0 0 925 680" role="img" aria-labelledby="title" xml:lang="en"><title id="title">WorldMem: reads, writes and evidence links</title><style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#152641}.n{font-size:17px;font-weight:650}.sub{font-size:13px;fill:#435671}.label{font-size:14px;font-weight:500;paint-order:stroke;stroke:#f8faff;stroke-width:5px;stroke-linejoin:round}.wire{stroke:#435c80;stroke-width:1.8;fill:none}.back{stroke:#3055b6;stroke-dasharray:6 4}.source,.module,.store,.gate{stroke-width:1.7}.source{fill:#e2eafa;stroke:#5572a0}.module{fill:#fff;stroke:#607795}.store{fill:#e6f1f0;stroke:#3a726f}.gate{fill:#fff2d9;stroke:#a3752d}</style><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#435c80" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#3055b6" d="M0 0L10 5L0 10Z"/></marker>
+</defs><rect width="100%" height="100%" fill="#f8faff"/>
+<path class="wire" d="M140 84V156" marker-end="url(#arrow)"/><text x="140" y="123" class="label">write map revision</text>
+<path class="wire" d="M440 84V156" marker-end="url(#arrow)"/><text x="440" y="123" class="label">write observations</text>
+<path class="wire" d="M730 84V156" marker-end="url(#arrow)"/><text x="730" y="123" class="label">write call + result</text>
+<path class="wire" d="M634 186H537" marker-end="url(#arrow)"/><text x="585" y="144" class="label">link by obs. ID</text>
+<path class="wire" d="M140 211V253H219V298" marker-end="url(#arrow)"/><text x="178" y="244" class="label">read spatial anchors</text>
+<path class="wire" d="M440 211V253H332V298" marker-end="url(#arrow)"/><text x="402" y="244" class="label">read field evidence</text>
+<path class="wire" d="M275 353V417" marker-end="url(#arrow)"/><text x="274" y="389" class="label">write interpreted state</text>
+<path class="wire" d="M385 447H452V519" marker-end="url(#arrow)"/><text x="463" y="437" class="label">read state / changes</text>
+<path class="wire" d="M730 211V345H538V519" marker-end="url(#arrow)"/><text x="647" y="335" class="label">read steps / prior outcomes</text>
+<path class="wire" d="M168 547H390" marker-end="url(#arrow)"/><text x="279" y="536" class="label">read applicable rules</text>
+<path class="wire" d="M593 547H641" marker-end="url(#arrow)"/>
+<path class="wire back" d="M730 574V611H868V56H830" marker-end="url(#back)"/><text x="794" y="602" class="label">dispatch next call</text>
+<path class="wire back" d="M492 574V650H900V242H783V211" marker-end="url(#back)"/><text x="689" y="640" class="label">write which memory was used</text>
+<rect class="source" x="10" y="337" width="145" height="46" rx="5"/><text class="sub" x="82" y="365">Approved rules package</text><path class="wire" d="M82 383V518" marker-end="url(#arrow)"/><text class="label" x="86" y="492">sync rules and skill versions</text>
+<rect class="source" x="45.0" y="30" width="190" height="54" rx="5"/><text x="140" y="62" class="n">Map publisher</text>
+<rect class="source" x="345.0" y="30" width="190" height="54" rx="5"/><text x="440" y="62" class="n">Perception</text>
+<rect class="source" x="631.0" y="30" width="198" height="54" rx="5"/><text x="730" y="62" class="n">Tool execution</text>
+<path class="store" d="M42.0 165c0 -11 196 -11 196 0v38c0 11 -196 11 -196 0z M42.0 165c0 11 196 11 196 0"/><text x="140" y="185" class="n">Scene graph</text><text x="140" y="202" class="sub">Rooms · objects · edges</text>
+<path class="store" d="M344.0 165c0 -11 192 -11 192 0v38c0 11 -192 11 -192 0z M344.0 165c0 11 192 11 192 0"/><text x="440" y="185" class="n">Evidence ledger</text><text x="440" y="202" class="sub">Observation · coverage</text>
+<path class="store" d="M632.0 165c0 -11 196 -11 196 0v38c0 11 -196 11 -196 0z M632.0 165c0 11 196 11 196 0"/><text x="730" y="185" class="n">Task journal</text><text x="730" y="202" class="sub">Episode · step · call</text>
+<rect class="module" x="165.0" y="299" width="220" height="54" rx="5"/><text x="275" y="331" class="n">Entity association</text>
+<path class="store" d="M165.0 427c0 -11 220 -11 220 0v38c0 11 -220 11 -220 0z M165.0 427c0 11 220 11 220 0"/><text x="275" y="447" class="n">World state</text><text x="275" y="464" class="sub">Entities · timeline</text>
+<path class="store" d="M12.5 528c0 -11 155 -11 155 0v38c0 11 -155 11 -155 0z M12.5 528c0 11 155 11 155 0"/><text x="90" y="548" class="n">Active rules</text><text x="90" y="565" class="sub">Lessons · skills</text>
+<rect class="module" x="391.0" y="520" width="202" height="54" rx="5"/><text x="492" y="552" class="n">WorldMem query</text>
+<rect class="source" x="642.5" y="520" width="175" height="54" rx="5"/><text x="730" y="552" class="n">Agent decision</text>
+</svg>
