@@ -55,3 +55,15 @@
   .report-flow li:not(:last-child)::after { content: "↓"; right: .25rem; top: auto; bottom: -.85rem; }
   .tool-table th,.tool-table td { padding: .45rem; font-size: .92rem; }
 }
+
+.system-figure { margin: 1.4rem 0; padding: clamp(.85rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: .7rem; background: var(--bg-2); }
+.system-figure figcaption { font-weight: 650; margin-bottom: .8rem; }
+.map-scroll { overflow-x: auto; border-radius: .5rem; background: #f3f6fb; }
+.agent-map { width: 100%; min-width: 620px; height: auto; display: block; font: 13px var(--font-body); fill: #23334c; }
+.agent-map .node-heading { font-size: 16px; font-weight: 650; }
+.agent-map .edge-label { fill: #345279; font-size: 12px; }
+.system-figure > p { margin-top: 1rem; color: var(--ink-2); }
+.memory-table-wrap th[scope=row] { width: 19%; background: transparent; }
+.memory-table-wrap { max-width: 100%; overflow-x: auto; }
+.memory-table-wrap .tool-table { table-layout: fixed; overflow-wrap: anywhere; }
+.memory-table-wrap thead th:first-child { width: 24%; }

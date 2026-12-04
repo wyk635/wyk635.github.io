@@ -73,8 +73,8 @@
             <h1 class="proj-title"><span lang="en">Long-horizon navigation</span><span lang="zh">长程具身导航</span></h1>
           </div>
           <figure class="case-lead">
-            <video controls playsinline preload="none" poster="../assets/img/covers/agentic-vln.webp" aria-label="Hardware demonstration · the coffee task"><source src="../assets/video/vln-coffee.mp4" type="video/mp4" /></video>
-            <figcaption><span lang="en">Hardware demonstration · the coffee task</span><span lang="zh">真机演示 · 取咖啡任务</span></figcaption>
+            <video controls playsinline preload="none" poster="../assets/img/covers/agentic-vln.webp" aria-label="Hardware demonstration · whole-floor tidying"><source src="../assets/video/vln-floor-cleanup.mp4" type="video/mp4" /></video>
+            <figcaption><span lang="en">Hardware demonstration · whole-floor tidying</span><span lang="zh">真机演示 · 全层捡垃圾</span></figcaption>
           </figure>
           <div class="case-summary">
             <p class="proj-lede"><span lang="en">I worked on memory, exploration and spatial understanding for mobile robots carrying out multi-step household tasks.</span><span lang="zh">我负责记忆、探索与空间理解模块，让移动机器人在跨房间、多轮次的家务任务中持续定位目标、判断进度并调用工具。</span></p>
@@ -93,38 +93,73 @@
           </h2>
           <p><span lang="en">A household instruction can span several rooms and many observations. In each ReAct round, the runtime reads the conversation and the most recent tool result, chooses a skill, and waits for evidence of what happened. A user interruption or a failed action changes the next round.</span><span lang="zh">一条家务指令可能跨越多个房间。每轮 ReAct 决策都读取会话和上一轮工具回执，选择下一项技能，再根据实际观测继续。用户中途叫停、工具执行失败，也会改变下一轮决策。</span>
           </p>
-          <figure class="report-flow">
-          <figcaption><span lang="en">One decision round</span><span lang="zh">一次决策回合</span>
-          </figcaption>
-          <ol>
-          <li>
-          <strong><span lang="en">Context</span><span lang="zh">任务上下文</span>
-          </strong>
-          <div><span lang="en">Instruction, task state, recent observations</span><span lang="zh">指令、任务状态、最近观测</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Decision</span><span lang="zh">Agent 决策</span>
-          </strong>
-          <div><span lang="en">Select a skill and its arguments</span><span lang="zh">选择技能，填写参数</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Execution</span><span lang="zh">技能执行</span>
-          </strong>
-          <div><span lang="en">Call navigation, perception or manipulation</span><span lang="zh">组合导航、感知或操作工具</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Observation</span><span lang="zh">执行回执</span>
-          </strong>
-          <div><span lang="en">Return status and new evidence</span><span lang="zh">返回状态与新的观测证据</span>
-          </div>
-          </li>
-          </ol>
-          <p><span lang="en">Feedback loop: the receipt becomes input to the next decision. Navigation and arm controllers own the motion.</span><span lang="zh">反馈路径：回执进入下一轮上下文。底盘和机械臂动作由各自的控制服务执行。</span>
-          </p>
-          </figure>
+          <figure class="system-figure"><figcaption><span lang="en">Runtime control and evidence flow</span><span lang="zh">运行时控制流与证据流</span></figcaption><div class="map-scroll" tabindex="0"><svg lang="en" class="agent-map" viewBox="0 0 720 720" role="img" aria-labelledby="map-title-en"><title id="map-title-en">Agent, memory and tool receipt decision loop</title><defs><marker id="arr-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#406298"/></marker></defs>
+<path d="M362 68V109" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M199 144H254" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M362 180V223" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M362 289V332" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M362 410V456" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M254 368H124V293" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M104 216V187" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M362 529V580" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M462 486H552V236" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M635 166V144H468" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M265 485H77V580" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M464 610H503" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<path d="M464 640H485V682H704V93H426V108" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-en)"/>
+<text x="215" y="135" class="edge-label">read</text>
+<text x="132" y="358" class="edge-label">write evidence</text>
+<text x="369" y="211" class="edge-label">dispatch</text>
+<text x="371" y="316" class="edge-label">result</text>
+<text x="370" y="442" class="edge-label">inspect</text>
+<text x="374" y="554" class="edge-label">verified</text>
+<text x="478" y="475" class="edge-label">retry</text>
+<text x="94" y="477" class="edge-label">stop</text>
+<text x="548" y="663" class="edge-label">next step</text>
+<g><rect x="254" y="10" width="214" height="58" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="35" class="node-heading">User instruction</text><text x="266" y="57">Goal and stop conditions</text></g>
+<g><rect x="13" y="103" width="186" height="84" rx="9" fill="#fff" stroke="#8da5c8"/><text x="25" y="128" class="node-heading">Read both memories</text><text x="25" y="150">Scene graph + episode</text><text x="25" y="169">Candidates + prior attempts</text></g>
+<g><rect x="254" y="109" width="214" height="71" rx="9" fill="#dbe8ff" stroke="#8da5c8"/><text x="266" y="134" class="node-heading">Agent decision</text><text x="266" y="156">Select skill and arguments</text></g>
+<g><rect x="254" y="223" width="214" height="66" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="248" class="node-heading">Skill → tool</text><text x="266" y="270">Navigate / inspect / grasp</text></g>
+<g><rect x="254" y="332" width="214" height="78" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="357" class="node-heading">Tool receipt</text><text x="266" y="379">Status, observation, coverage</text><text x="266" y="398">Arrival still needs visual proof</text></g>
+<g><rect x="13" y="216" width="186" height="76" rx="9" fill="#fff" stroke="#8da5c8"/><text x="25" y="241" class="node-heading">Record the attempt</text><text x="25" y="263">Call → result → observation</text><text x="25" y="282">Link evidence to the entity</text></g>
+<g><rect x="254" y="456" width="214" height="73" rx="9" fill="#dbe8ff" stroke="#8da5c8"/><text x="266" y="481" class="node-heading">Evaluate the receipt</text><text x="266" y="503">Goal met? Evidence sufficient?</text></g>
+<g><rect x="538" y="166" width="151" height="70" rx="9" fill="#fff" stroke="#8da5c8"/><text x="550" y="191" class="node-heading">Recover</text><text x="550" y="213">Reobserve or replan</text></g>
+<g><rect x="13" y="580" width="178" height="69" rx="9" fill="#fff" stroke="#8da5c8"/><text x="25" y="605" class="node-heading">Stop / hand over</text><text x="25" y="627">Canceled or exhausted</text></g>
+<g><rect x="254" y="580" width="210" height="79" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="605" class="node-heading">Advance the task</text><text x="266" y="627">Update step state</text><text x="266" y="646">More steps? Loop back.</text></g>
+<g><rect x="503" y="580" width="181" height="69" rx="9" fill="#fff" stroke="#8da5c8"/><text x="515" y="605" class="node-heading">Close episode</text><text x="515" y="627">All conditions met</text></g></svg><svg lang="zh" class="agent-map" viewBox="0 0 720 720" role="img" aria-labelledby="map-title-zh"><title id="map-title-zh">Agent 调用工具、读写记忆与回执分流总图</title><defs><marker id="arr-zh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#406298"/></marker></defs>
+<path d="M362 68V109" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M199 144H254" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M362 180V223" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M362 289V332" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M362 410V456" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M254 368H124V293" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M104 216V187" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M362 529V580" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M462 486H552V236" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M635 166V144H468" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M265 485H77V580" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M464 610H503" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<path d="M464 640H485V682H704V93H426V108" fill="none" stroke="#406298" stroke-width="2" marker-end="url(#arr-zh)"/>
+<text x="215" y="135" class="edge-label">读取</text>
+<text x="132" y="358" class="edge-label">回写证据</text>
+<text x="369" y="211" class="edge-label">调用</text>
+<text x="371" y="316" class="edge-label">回执</text>
+<text x="370" y="442" class="edge-label">判读</text>
+<text x="374" y="554" class="edge-label">确认成功</text>
+<text x="478" y="475" class="edge-label">可恢复</text>
+<text x="94" y="477" class="edge-label">不可恢复</text>
+<text x="548" y="663" class="edge-label">下一步回到决策</text>
+<g><rect x="254" y="10" width="214" height="58" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="35" class="node-heading">用户指令</text><text x="266" y="57">目标与结束条件</text></g>
+<g><rect x="13" y="103" width="186" height="84" rx="9" fill="#fff" stroke="#8da5c8"/><text x="25" y="128" class="node-heading">联合读取记忆</text><text x="25" y="150">场景图 + 当前任务</text><text x="25" y="169">候选位置 + 已尝试步骤</text></g>
+<g><rect x="254" y="109" width="214" height="71" rx="9" fill="#dbe8ff" stroke="#8da5c8"/><text x="266" y="134" class="node-heading">Agent 决策</text><text x="266" y="156">选技能、定参数</text></g>
+<g><rect x="254" y="223" width="214" height="66" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="248" class="node-heading">技能 → 工具</text><text x="266" y="270">导航 / 观察 / 夹取</text></g>
+<g><rect x="254" y="332" width="214" height="78" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="357" class="node-heading">工具回执</text><text x="266" y="379">状态、观测、覆盖范围</text><text x="266" y="398">到达后仍需视觉复核</text></g>
+<g><rect x="13" y="216" width="186" height="76" rx="9" fill="#fff" stroke="#8da5c8"/><text x="25" y="241" class="node-heading">记录本次尝试</text><text x="25" y="263">调用 → 结果 → 观测</text><text x="25" y="282">关联场景实体与证据</text></g>
+<g><rect x="254" y="456" width="214" height="73" rx="9" fill="#dbe8ff" stroke="#8da5c8"/><text x="266" y="481" class="node-heading">判断回执</text><text x="266" y="503">是否达成？证据是否充分？</text></g>
+<g><rect x="538" y="166" width="151" height="70" rx="9" fill="#fff" stroke="#8da5c8"/><text x="550" y="191" class="node-heading">恢复与重试</text><text x="550" y="213">换视角或重规划</text></g>
+<g><rect x="13" y="580" width="178" height="69" rx="9" fill="#fff" stroke="#8da5c8"/><text x="25" y="605" class="node-heading">停止或交接</text><text x="25" y="627">取消或重试耗尽</text></g>
+<g><rect x="254" y="580" width="210" height="79" rx="9" fill="#fff" stroke="#8da5c8"/><text x="266" y="605" class="node-heading">推进任务</text><text x="266" y="627">更新步骤状态</text><text x="266" y="646">有后续步骤则回环</text></g>
+<g><rect x="503" y="580" width="181" height="69" rx="9" fill="#fff" stroke="#8da5c8"/><text x="515" y="605" class="node-heading">结束任务</text><text x="515" y="627">满足全部完成条件</text></g></svg></div><p><span lang="en">Example: arrival completes the navigation call. A confirmed object advances the task; an uncertain observation calls for another view. A confirmed absence rules out this candidate within the observed area. If a call times out, check its status before reissuing an action.</span><span lang="zh">例如，到达候选点只完成了导航调用。视觉确认目标后才推进任务；画面不确定时换视角复核，确认未见则在已覆盖区域内排除该候选。工具超时先查询执行状态，再决定是否重新下发动作。</span></p></figure>
           </section>
           <section class="proj-sec report-section" id="tools">
           <h2><span lang="en">Tool orchestration</span><span lang="zh">Agent 工具编排</span>
@@ -181,40 +216,11 @@
           <section class="proj-sec report-section" id="memory">
           <h2><span lang="en">Memory</span><span lang="zh">记忆</span>
           </h2>
-          <p><span lang="en">The semantic map supplies rooms, regions and objects. Short-term records preserve what happened during a task, including failures. The next query can retrieve recent events by task or entity without replaying the entire conversation.</span><span lang="zh">语义地图保存房间、区域和物体。短期记忆记录本轮看见什么、做过什么、哪里失败过。下一轮可以按任务或实体取回记录，例如重新找物时先查刚才检查过的候选。</span>
-          </p>
-          <figure class="report-flow">
-          <figcaption><span lang="en">From observation to reusable spatial memory</span><span lang="zh">一次观测如何成为可复用的空间记忆</span>
-          </figcaption>
-          <ol>
-          <li>
-          <strong><span lang="en">Write an event</span><span lang="zh">写入事件</span>
-          </strong>
-          <div><span lang="en">Task, entity, observation or action</span><span lang="zh">关联任务、实体与观测或动作</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Select evidence</span><span lang="zh">筛选证据</span>
-          </strong>
-          <div><span lang="en">Group eligible records by importance and recurrence</span><span lang="zh">结合重要性与出现次数筛选记录</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Consolidate</span><span lang="zh">归纳记忆</span>
-          </strong>
-          <div><span lang="en">Summarize a spatial fact or experience</span><span lang="zh">归纳为空间事实或任务经验</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Recall</span><span lang="zh">跨轮检索</span>
-          </strong>
-          <div><span lang="en">Look up relevant entities or context</span><span lang="zh">按实体、关键词或上下文召回</span>
-          </div>
-          </li>
-          </ol>
-          <p><span lang="en">Spatial records with location evidence can update the map. Short-lived records expire; long-term records can decay.</span><span lang="zh">带有位置证据的空间事实可以同步到地图。短期记录可过期清理，长期记录也有衰减维护。</span>
-          </p>
-          </figure>
+            <p><span lang="en">The scene graph is the robot’s spatial memory. An offline map supplies room and object anchors. Online observations can support, revise or reject associations with those entities. Task memory records which instruction led to each check and how its outcome affected the next step.</span><span lang="zh">场景图就是机器人的空间记忆。离线地图提供房间和物体的位置锚点；在线观测用来确认、更新或否定实体关联。任务记忆保存另一条线索：这次为什么去看、哪个工具看过、结果怎样影响下一步。</span></p><figure class="proj-hero case-figure"><img src="../assets/img/projects/vln-scene-graph.webp" alt="Online scene graph construction from observations" loading="lazy"><figcaption><span lang="en">From the project slides: observations are associated with objects in the online scene graph.</span><span lang="zh">项目 PPT 中的在线场景图构建流程：将新观测与场景中的物体建立关联。</span></figcaption></figure><div class="memory-table-wrap"><table class="tool-table"><thead><tr><th scope="col"><span lang="en">Record</span><span lang="zh">记忆记录</span></th><th scope="col"><span lang="en">What is stored</span><span lang="zh">写入什么</span></th><th scope="col"><span lang="en">How the Agent uses it</span><span lang="zh">下一轮如何读取</span></th></tr></thead><tbody>
+<tr><th scope="row"><span lang="en">Spatial map</span><span lang="zh">空间地图</span></th><td><span lang="en">Room and object nodes, edges, poses and spatial relations.</span><span lang="zh">房间与物体节点、连接边、物体位姿和空间关系。</span></td><td><span lang="en">Resolve a description to candidate entities and locations.</span><span lang="zh">按描述解析实体，找出候选位置和所属区域。</span></td></tr>
+<tr><th scope="row"><span lang="en">Online evidence</span><span lang="zh">在线空间证据</span></th><td><span lang="en">Observation and coverage IDs, entity association, confidence and map revision.</span><span lang="zh">观测编号、覆盖范围、实体关联、置信度和地图版本。</span></td><td><span lang="en">Distinguish a verified absence from an area the sensor did not cover.</span><span lang="zh">区分“在已检查位置确认未见”和“这个区域还没看清”。</span></td></tr>
+<tr><th scope="row"><span lang="en">Task history</span><span lang="zh">任务执行记忆</span></th><td><span lang="en">Episode → step → tool call. Each call carries arguments, state and result; events link observations and coverage.</span><span lang="zh">任务回合 → 步骤 → 工具调用。记录参数、状态与结果；任务事件关联观测和覆盖记录。</span></td><td><span lang="en">Resume from the last confirmed step and avoid repeating a completed action.</span><span lang="zh">回读最后确认的步骤，识别已执行动作和仍待复核的候选。</span></td></tr>
+<tr><th scope="row"><span lang="en">Evidence link</span><span lang="zh">两层如何关联</span></th><td><span lang="en">A call links to an observation as seen en route, verified present, verified absent or uncertain. A memory-access record tracks which retrieved results were applied.</span><span lang="zh">同一调用用观测编号关联“途中看见、确认存在、确认未见、不确定”。另有检索记录标明哪些记忆结果被实际采用。</span></td><td><span lang="en">Trace a decision from its task step to the exact observation and spatial entity.</span><span lang="zh">从任务步骤追到具体观测，再定位对应空间实体，解释为何继续、换目标或重试。</span></td></tr></tbody></table></div><p><span lang="en">For example, after a “find the fridge” request, a successful arrival is one call result. A second call may verify absence at that viewpoint. The task keeps both outcomes; the spatial record limits the negative evidence to the observed area. The next round can inspect another viewpoint or candidate.</span><span lang="zh">以找冰箱为例：导航回执记录“已到达”，视觉复核可能记录“该视角确认未见”。任务表保留两次调用；空间证据限定这次观察覆盖的范围。下轮据此换视角或换候选，不会把“没拍到”写成“整个房间没有冰箱”。</span></p>
           </section>
           <section class="proj-sec report-section" id="demos">
           <h2><span lang="en">Demonstrations</span><span lang="zh">Demo 展示</span>
@@ -223,10 +229,10 @@
           </p>
           <div class="demo-grid">
           <figure class="report-demo">
-          <video controls playsinline preload="none" poster="../assets/video/vln-tidy.jpg">
-          <source src="../assets/video/vln-tidy.mp4" type="video/mp4">
+          <video controls playsinline preload="none" poster="../assets/video/vln-coffee-task.jpg">
+          <source src="../assets/video/vln-coffee-task.mp4" type="video/mp4">
           </video>
-          <figcaption><span lang="en">Hardware · whole-floor tidying</span><span lang="zh">真机 · 全层捡垃圾</span>
+          <figcaption><span lang="en">Hardware · the coffee task</span><span lang="zh">真机 · 取咖啡任务</span>
           </figcaption>
           </figure>
           <figure class="report-demo">
@@ -237,46 +243,18 @@
           </figcaption>
           </figure>
           </div>
-          <p><span lang="en">The coffee task at the top of the page shows the robot on hardware. The fridge recording shows the simulated map and the robot’s view side by side.</span><span lang="zh">页首的取咖啡视频展示真机执行；找冰箱视频并列展示仿真地图和机器人视角，可对照查看移动过程。</span>
+          <p><span lang="en">The opening video shows whole-floor tidying; the hardware recording here shows the coffee task. The fridge recording shows the simulated map and the robot’s view side by side.</span><span lang="zh">页首视频展示真机全层捡垃圾，本节真机视频展示咖啡任务；找冰箱视频并列展示仿真地图和机器人视角，可对照查看移动过程。</span>
           </p>
           </section>
           <section class="proj-sec report-section" id="rsi">
           <h2><span lang="en">RSI</span><span lang="zh">RSI</span>
           </h2>
-          <p><span lang="en">RSI explores how tools and skills can improve across runs. One implementation example is room partitioning in the mapping subsystem. The experiment fixes a scene snapshot, inference settings and a baseline strategy so that a candidate can be compared on the same input.</span><span lang="zh">RSI 关注工具与技能如何在多次运行之间改进。以空间理解子系统中的房间划分为例：先固定场景快照、推理配置与基线策略，候选修改才能在同一组输入上接受比较。</span>
-          </p>
-          <figure class="report-flow">
-          <figcaption><span lang="en">Candidate evaluation in a fixed scene</span><span lang="zh">固定场景下的候选验证</span>
-          </figcaption>
-          <ol>
-          <li>
-          <strong><span lang="en">Freeze</span><span lang="zh">固定输入</span>
-          </strong>
-          <div><span lang="en">Bind the scene and baseline</span><span lang="zh">绑定场景与基线输出</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Propose</span><span lang="zh">形成候选</span>
-          </strong>
-          <div><span lang="en">Prepare a strategy or implementation change</span><span lang="zh">提出策略或实现修改</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Replay</span><span lang="zh">执行与回放</span>
-          </strong>
-          <div><span lang="en">Run the task and collect actual outputs</span><span lang="zh">执行任务并收集实际输出</span>
-          </div>
-          </li>
-          <li>
-          <strong><span lang="en">Compare</span><span lang="zh">独立比较</span>
-          </strong>
-          <div><span lang="en">Check against the reference and baseline</span><span lang="zh">对照参考结果和基线检查退化</span>
-          </div>
-          </li>
-          </ol>
-          <p><span lang="en">The reference is reserved for evaluation. A non-regressing candidate may be retained for the study; production release is reviewed separately.</span><span lang="zh">参考答案只供评估使用。无退化的候选可作为实验版本保留；上线使用另行评审。</span>
-          </p>
-          </figure>
+            <p><span lang="en">The RSI work explores how to improve tools and skills between runs. The room-partitioning subsystem gives a concrete implementation: an experiment coordinator manages candidates, an executor runs them against frozen inputs, and a separate evaluator compares their actual outputs. The robot’s per-action retry loop is shown in the framework diagram above.</span><span lang="zh">RSI 研究如何利用多次运行的证据改进工具与技能。以房间划分子系统为例，实验协调器管理候选，执行器在固定输入下运行候选，独立评估器比较实际产物。前面的总图描述单次任务里的动作重试；这里比较的是不同策略版本。</span></p><div class="memory-table-wrap"><table class="tool-table"><thead><tr><th scope="col"><span lang="en">Component</span><span lang="zh">组件</span></th><th scope="col"><span lang="en">Input → output</span><span lang="zh">输入与输出</span></th><th scope="col"><span lang="en">Decision</span><span lang="zh">关键判定</span></th></tr></thead><tbody>
+<tr><th scope="row"><span lang="en">Study coordinator</span><span lang="zh">实验协调器</span></th><td><span lang="en">Snapshot, inference settings, scope and baseline → fixed comparison context.</span><span lang="zh">场景快照、推理配置、评估范围与基线 → 固定对照条件。</span></td><td><span lang="en">Bind each trial to the same study.</span><span lang="zh">确保候选与基线在同一条件下比较。</span></td></tr>
+<tr><th scope="row"><span lang="en">Candidate proposal</span><span lang="zh">候选提案</span></th><td><span lang="en">Failure diagnosis → proposed strategy or implementation, with version identity.</span><span lang="zh">基线失败诊断 → 候选策略或实现，并绑定版本。</span></td><td><span lang="en">Identify the change being tested.</span><span lang="zh">明确这轮具体检验哪项修改。</span></td></tr>
+<tr><th scope="row"><span lang="en">Executor</span><span lang="zh">执行与回放</span></th><td><span lang="en">Frozen input and strategy → actual room partitions, run record and output fingerprint.</span><span lang="zh">固定输入与候选策略 → 房间划分结果、执行记录和产物指纹。</span></td><td><span lang="en">Run the normal workflow; reference labels stay with the evaluator.</span><span lang="zh">沿实际工作流执行，参考标注留在评估端。</span></td></tr>
+<tr><th scope="row"><span lang="en">Evaluator</span><span lang="zh">独立评估</span></th><td><span lang="en">Baseline and candidate outputs → comparison and reason.</span><span lang="zh">基线和候选产物 → 对比结果与原因。</span></td><td><span lang="en">Compare approved regions and their overlap with the reference, within the chosen scope.</span><span lang="zh">在约定范围内比较通过评估的区域数量及其与参考区域的重叠程度。</span></td></tr>
+<tr><th scope="row"><span lang="en">Selection</span><span lang="zh">选择与留档</span></th><td><span lang="en">Comparison → retain candidate or keep the incumbent.</span><span lang="zh">评估建议 → 保留候选或沿用当前策略。</span></td><td><span lang="en">Archive the evidence for the next proposal. Selection in a study and deployment are separate steps.</span><span lang="zh">保留此次版本、证据与判定，供下一轮诊断。实验选中之后，部署仍是独立环节。</span></td></tr></tbody></table></div><p><span lang="en">A room boundary split in the wrong place is a useful test case: freeze the input, propose a correction and replay the same scene. Correcting that room is only part of the evaluation; the comparison also checks what changed elsewhere in the evaluation scope.</span><span lang="zh">例如一个房间被错误分割：冻结该场景，提出边界修正方案，再用相同输入回放。评估既看该房间是否改对，也检查同一范围内其他房间有无退化，最后决定是否保留候选。</span></p>
           </section>
         <nav class="proj-nav" aria-label="Project navigation"><a class="prev" href="active-reconstruction.html"><small><span lang="en">Previous</span><span lang="zh">上一个</span></small><span><span lang="en">Learning where to look next</span><span lang="zh">主动重建：下一步该看哪儿</span></span></a>
           <a class="next" href="docking.html"><small><span lang="en">Next</span><span lang="zh">下一个</span></small><span><span lang="en">Multi-vehicle docking &amp; battery swap</span><span lang="zh">多车接驳与换电</span></span></a></nav>
