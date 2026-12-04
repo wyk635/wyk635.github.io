@@ -29,47 +29,47 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #05070d;
-  --bg-2: #080b13;
-  --panel: #0a0e17;
+  --bg: #101727;
+  --bg-2: #141d30;
+  --panel: #1a253a;
   --surface: rgba(255, 255, 255, 0.034);
   --surface-2: rgba(255, 255, 255, 0.062);
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.17);
   --ink: #e9edf6;
-  --ink-2: #a8b3c7;
-  --ink-3: #737f96;
-  --accent: #5eead4;
-  --accent-soft: #2dd4bf;
+  --ink-2: #c2cbdc;
+  --ink-3: #9baac0;
+  --accent: #a2bbff;
+  --accent-soft: #879ff2;
   --accent-2: #7aa2ff;
-  --accent-ink: #032420;
+  --accent-ink: #111d3a;
   --grid: rgba(255, 255, 255, 0.045);
   --shadow: 0 28px 70px -28px rgba(0, 0, 0, 0.95);
   --shadow-lift: 0 36px 80px -32px rgba(0, 0, 0, 1);
-  --glow: 0 0 90px -30px rgba(94, 234, 212, 0.5);
+  --glow: 0 0 90px -30px rgba(103, 134, 232, 0.5);
   --scrim: rgba(3, 6, 12, 0.72);
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f5f6f8;
+  --bg: #f7f8fc;
   --bg-2: #ffffff;
   --panel: #ffffff;
   --surface: rgba(10, 17, 34, 0.026);
   --surface-2: rgba(10, 17, 34, 0.055);
   --line: rgba(10, 17, 34, 0.1);
   --line-strong: rgba(10, 17, 34, 0.22);
-  --ink: #080d18;
-  --ink-2: #3d4759;
-  --ink-3: #626d80;
-  --accent: #0b7d72;
-  --accent-soft: #0d9488;
+  --ink: #131f39;
+  --ink-2: #46536c;
+  --ink-3: #53617a;
+  --accent: #294fbb;
+  --accent-soft: #3f60be;
   --accent-2: #1d4ed8;
   --accent-ink: #ffffff;
   --grid: rgba(10, 17, 34, 0.055);
   --shadow: 0 24px 60px -30px rgba(10, 17, 34, 0.35);
   --shadow-lift: 0 34px 70px -34px rgba(10, 17, 34, 0.4);
-  --glow: 0 0 90px -35px rgba(13, 148, 136, 0.35);
+  --glow: 0 0 90px -35px rgba(63, 96, 190, 0.35);
   --scrim: rgba(245, 246, 248, 0.75);
   color-scheme: light;
 }
@@ -205,7 +205,7 @@ p {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, var(--accent-soft), var(--accent-2));
-  box-shadow: 0 0 12px rgba(94, 234, 212, 0.55);
+  box-shadow: 0 0 12px rgba(103, 134, 232, 0.55);
   transition: width 120ms linear;
 }
 
@@ -511,7 +511,7 @@ p {
   aspect-ratio: 1;
   border-radius: 50%;
   filter: blur(28px);
-  background: radial-gradient(circle at 35% 35%, rgba(94, 234, 212, 0.16), transparent 62%),
+  background: radial-gradient(circle at 35% 35%, rgba(103, 134, 232, 0.16), transparent 62%),
     radial-gradient(circle at 70% 65%, rgba(122, 162, 255, 0.14), transparent 60%);
   top: -18%;
   right: -12%;
@@ -520,7 +520,7 @@ p {
 }
 
 :root[data-theme="light"] .hero__glow {
-  background: radial-gradient(circle at 35% 35%, rgba(13, 148, 136, 0.14), transparent 62%),
+  background: radial-gradient(circle at 35% 35%, rgba(63, 96, 190, 0.14), transparent 62%),
     radial-gradient(circle at 70% 65%, rgba(37, 99, 235, 0.12), transparent 60%);
 }
 
