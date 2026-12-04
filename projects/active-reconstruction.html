@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learning where to look next · Yike Wu</title>
     <meta name="description" content="A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see." />
-    <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101727" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%235eead4' text-anchor='middle'%3EYW%3C/text%3E%3C/svg%3E" />
     <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/cases.css" />
     <script>
       (function () {
         var root = document.documentElement;
@@ -67,21 +68,25 @@
           <span lang="en">All projects</span><span lang="zh">全部项目</span>
         </a>
 
-        <p class="proj-kicker"><span lang="en">Master’s thesis</span><span lang="zh">硕士论文</span></p>
-        <h1 class="proj-title"><span lang="en">Learning where to look next</span><span lang="zh">主动重建：下一步该看哪儿</span></h1>
-        <p class="proj-lede"><span lang="en">A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see.</span><span lang="zh">无人机从高处俯视，无人车近距离观察低处和遮挡面。两者共享地图，各自选择下一处值得补拍的视点。</span></p>
-        <div class="proj-links"><a class="btn btn--ghost" href="../index.html#projects"><span lang="en">All projects</span><span lang="zh">全部项目</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
-
+        <header class="case-intro">
+          <div class="case-heading"><p class="proj-kicker"><span lang="en">Master’s thesis</span><span lang="zh">硕士论文</span></p>
+            <h1 class="proj-title"><span lang="en">Cooperative reconstruction</span><span lang="zh">空地协同主动重建</span></h1>
+          </div>
+          <figure class="case-lead">
+            <video controls playsinline preload="none" poster="../assets/video/active-recon.jpg" aria-label="Paired observations from the aerial and ground platforms"><source src="../assets/video/active-recon.mp4" type="video/mp4" /></video>
+            <figcaption><span lang="en">Paired observations from the aerial and ground platforms</span><span lang="zh">空中与地面平台的双视角观测</span></figcaption>
+          </figure>
+          <div class="case-summary">
+            <p class="proj-lede"><span lang="en">A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see.</span><span lang="zh">无人机从高处俯视，无人车近距离观察低处和遮挡面。两者共享地图，各自选择下一处值得补拍的视点。</span></p>
+            <div class="proj-links"><a class="btn btn--ghost" href="#s03"><span lang="en">Experiment results</span><span lang="zh">实验结果</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
+          </div>
+        </header>
         <dl class="proj-meta">
-          <div><dt><span lang="en">Status</span><span lang="zh">状态</span></dt><dd><span lang="en">Chapters 3–4</span><span lang="zh">第 3、4 章</span></dd></div>
-          <div><dt><span lang="en">Period</span><span lang="zh">时间</span></dt><dd><span lang="en">2026 —</span><span lang="zh">2026 —</span></dd></div>
-          <div><dt><span lang="en">Focus</span><span lang="zh">方向</span></dt><dd><span lang="en">Active reconstruction · 3DGS · offline RL</span><span lang="zh">主动重建 · 3DGS · 离线 RL</span></dd></div>
+          <div><dt><span lang="en">Thesis</span><span lang="zh">论文章节</span></dt><dd><span lang="en">Chapters 3–4</span><span lang="zh">第 3、4 章</span></dd></div>
+          <div><dt><span lang="en">Year</span><span lang="zh">年份</span></dt><dd><span lang="en">2026</span><span lang="zh">2026</span></dd></div>
+          <div><dt><span lang="en">Focus</span><span lang="zh">方向</span></dt><dd><span lang="en">Active reconstruction · 2DGS · offline RL</span><span lang="zh">主动重建 · 2DGS · 离线 RL</span></dd></div>
         </dl>
-<figure class="proj-hero">
-          <img src="../assets/img/projects/active-curves.webp" alt="Path length and coverage curves" width="1400" height="800" loading="eager" decoding="async" />
-          <figcaption><span lang="en">Path length against coverage under an equal time budget (grey: teacher, blue: BC, red: RL)</span><span lang="zh">相同时长下的路径长度 / 覆盖率曲线（灰：教师，蓝：BC，红：RL）</span></figcaption>
-        </figure>
-<section class="proj-sec" id="s01">
+        <section class="proj-sec" id="s01">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">01</span>
             <h2><span lang="en">Motivation</span><span lang="zh">动机</span></h2>
@@ -90,6 +95,10 @@
             <div lang="en"><p>With a fixed time budget, <em>where</em> the robot looks matters more than how good each frame is. Hand-designed coverage patterns are safe, but they do not know what has already been reconstructed well.</p></div>
             <div lang="zh"><p>在固定时间预算下，机器人<em>看哪里</em>比单帧质量更重要。人工设计的覆盖路径很稳妥，但它并不知道哪一块已经重建得足够好了。</p></div>
           </div>
+        <figure class="proj-hero case-figure">
+            <img src="../assets/img/covers/active-scene.webp" alt="Illustrated cutaway of two robots observing an indoor partition" loading="lazy" />
+            <figcaption><span lang="en">AI illustration based on the thesis platforms and indoor test layout.</span><span lang="zh">AI 场景示意图，依据论文中的实物平台与室内试验场布局生成。</span></figcaption>
+          </figure>
         </section>
         <section class="proj-sec" id="s02">
           <header class="proj-sec__head">
@@ -124,16 +133,10 @@
             <div lang="en"><p><strong>Six simulated interiors.</strong> Under equal motion time, the sampling planner averaged 23.71 dB PSNR and 59.1% completeness (thesis Table 3-3).</p><p><strong>Learned policy versus expert.</strong> On unseen simulated scenes the route was about 8% shorter at comparable reconstruction quality. On hardware, coverage increased by 6.4 percentage points in the same time (Chapter 4).</p></div>
             <div lang="zh"><p><strong>六个室内仿真场景。</strong>在相同运动时间下，视点采样规划器的平均峰值信噪比为 23.71 dB，平均重建完整度为 59.1%（论文表 3-3）。</p><p><strong>学习策略与专家策略对比。</strong>在未见仿真场景中，学习策略以相近的重建质量将总路径缩短约 8%；在实物平台上，相同时间内的覆盖率提高了 6.4 个百分点（第 4 章）。</p></div>
           </div>
-        <div class="proj-videos">
-          <figure class="proj-video">
-            <div class="plate">
-              <video controls playsinline preload="none" poster="../assets/video/active-recon.jpg">
-                <source src="../assets/video/active-recon.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <figcaption><span lang="en">Coverage animation: viewpoint sampling versus the learned policy</span><span lang="zh">覆盖过程动画：视点采样 vs 学习策略</span></figcaption>
-          </figure>
-        </div>
+        <figure class="proj-hero case-figure">
+          <img src="../assets/img/projects/active-curves.webp" alt="Path length and coverage curves" width="1400" height="800" loading="lazy" decoding="async" />
+          <figcaption><span lang="en">Path length against coverage under an equal time budget (grey: teacher, blue: BC, red: RL)</span><span lang="zh">相同时长下的路径长度 / 覆盖率曲线（灰：教师，蓝：BC，红：RL）</span></figcaption>
+        </figure>
         </section>
         <nav class="proj-nav" aria-label="Project navigation"><a class="prev" href="refinenet.html"><small><span lang="en">Previous</span><span lang="zh">上一个</span></small><span><span lang="en">RefineNet — cross-view depth completion</span><span lang="zh">RefineNet —— 跨视角深度补全</span></span></a>
           <a class="next" href="agentic-vln.html"><small><span lang="en">Next</span><span lang="zh">下一个</span></small><span><span lang="en">An agent that plans, remembers, and looks back</span><span lang="zh">会规划、会记忆的导航智能体</span></span></a></nav>

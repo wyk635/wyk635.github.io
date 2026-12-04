@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Multi-vehicle docking &amp; battery swap · Yike Wu</title>
     <meta name="description" content="Several ground vehicles coordinate to dock a drone and swap its battery — scheduling and avoidance with differentiable physics, benchmarked against EGO-Swarm." />
-    <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101727" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%235eead4' text-anchor='middle'%3EYW%3C/text%3E%3C/svg%3E" />
     <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/cases.css" />
     <script>
       (function () {
         var root = document.documentElement;
@@ -67,21 +68,25 @@
           <span lang="en">All projects</span><span lang="zh">全部项目</span>
         </a>
 
-        <p class="proj-kicker"><span lang="en">Internship · Meituan</span><span lang="zh">实习 · 美团</span></p>
-        <h1 class="proj-title"><span lang="en">Multi-vehicle docking &amp; battery swap</span><span lang="zh">多车接驳与换电</span></h1>
-        <p class="proj-lede"><span lang="en">Several ground vehicles coordinate to dock a drone and swap its battery — scheduling and avoidance with differentiable physics, benchmarked against EGO-Swarm.</span><span lang="zh">多台无人车协同接驳无人机并完成换电 —— 用可微物理做调度与避障，并与 EGO-Swarm 对比。</span></p>
-        <div class="proj-links"><a class="btn btn--ghost" href="../index.html#experience"><span lang="en">Experience</span><span lang="zh">实习经历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
-
+        <header class="case-intro">
+          <div class="case-heading"><p class="proj-kicker"><span lang="en">Internship · Meituan</span><span lang="zh">实习 · 美团</span></p>
+            <h1 class="proj-title"><span lang="en">Multi-vehicle coordination</span><span lang="zh">多车协同调度</span></h1>
+          </div>
+          <figure class="case-lead">
+            <video controls playsinline preload="none" poster="../assets/img/covers/docking.webp" aria-label="Field test · ground vehicles sharing the docking area"><source src="../assets/video/meituan-swarm.mp4" type="video/mp4" /></video>
+            <figcaption><span lang="en">Field test · ground vehicles sharing the docking area</span><span lang="zh">实车测试 · 多台地面车在接驳场地内协同运动</span></figcaption>
+          </figure>
+          <div class="case-summary">
+            <p class="proj-lede"><span lang="en">Several ground vehicles coordinate to dock a drone and swap its battery — scheduling and avoidance with differentiable physics, benchmarked against EGO-Swarm.</span><span lang="zh">多台无人车协同接驳无人机并完成换电 —— 用可微物理做调度与避障，并与 EGO-Swarm 对比。</span></p>
+            <div class="proj-links"><a class="btn btn--ghost" href="../index.html#experience"><span lang="en">Experience</span><span lang="zh">实习经历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
+          </div>
+        </header>
         <dl class="proj-meta">
           <div><dt><span lang="en">Role</span><span lang="zh">角色</span></dt><dd><span lang="en">Algorithm intern</span><span lang="zh">算法实习生</span></dd></div>
           <div><dt><span lang="en">Venue</span><span lang="zh">单位</span></dt><dd><span lang="en">Meituan · Drone Business</span><span lang="zh">美团 · 无人机业务部</span></dd></div>
           <div><dt><span lang="en">Period</span><span lang="zh">时间</span></dt><dd><span lang="en">2025.09 — 2025.12</span><span lang="zh">2025.09 — 2025.12</span></dd></div>
         </dl>
-<figure class="proj-hero">
-          <img src="../assets/img/projects/meituan-scene.webp" alt="Docking scenario" width="1400" height="800" loading="eager" decoding="async" />
-          <figcaption><span lang="en">Training pipeline and simulated ground-vehicle platform</span><span lang="zh">训练流程与三维仿真中的地面车平台</span></figcaption>
-        </figure>
-<section class="proj-sec" id="s01">
+        <section class="proj-sec" id="s01">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">01</span>
             <h2><span lang="en">Motivation</span><span lang="zh">动机</span></h2>
@@ -100,6 +105,10 @@
             <div lang="en"><p>I trained and deployed the differentiable-physics model for scheduling and obstacle avoidance. I also tested and tuned the model and EGO-Swarm for the multi-vehicle scenario.</p></div>
             <div lang="zh"><p>我负责可微物理模型的训练与部署，将它用于多车调度和避障。同时，我测试、调试了该模型与 EGO-Swarm 在多车场景中的表现。</p></div>
           </div>
+        <figure class="proj-hero case-figure">
+          <img src="../assets/img/projects/meituan-scene.webp" alt="Docking scenario" width="1400" height="800" loading="lazy" decoding="async" />
+          <figcaption><span lang="en">Training pipeline and simulated ground-vehicle platform</span><span lang="zh">训练流程与三维仿真中的地面车平台</span></figcaption>
+        </figure>
         </section>
         <section class="proj-sec" id="s03">
           <header class="proj-sec__head">
@@ -110,16 +119,6 @@
             <div lang="en"><p>The footage shows the ground vehicles moving in the test area. This coordination work supported the drone docking and battery-swap scenario.</p></div>
             <div lang="zh"><p>视频记录了多台无人车在同一场地内的运动。项目聚焦接驳换电场景中的地面车协同调度与避障。</p></div>
           </div>
-        <div class="proj-videos">
-          <figure class="proj-video">
-            <div class="plate">
-              <video controls playsinline preload="none" poster="../assets/video/meituan-swarm.jpg">
-                <source src="../assets/video/meituan-swarm.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <figcaption><span lang="en">Multi-vehicle scheduling with differentiable physics</span><span lang="zh">可微物理多车调度</span></figcaption>
-          </figure>
-        </div>
         </section>
         <nav class="proj-nav" aria-label="Project navigation"><a class="prev" href="agentic-vln.html"><small><span lang="en">Previous</span><span lang="zh">上一个</span></small><span><span lang="en">An agent that plans, remembers, and looks back</span><span lang="zh">会规划、会记忆的导航智能体</span></span></a>
           <a class="next" href="aerial-search.html"><small><span lang="en">Next</span><span lang="zh">下一个</span></small><span><span lang="en">Where to search next</span><span lang="zh">空中多目标搜索</span></span></a></nav>

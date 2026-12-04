@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>RefineNet — cross-view depth completion · Yike Wu</title>
     <meta name="description" content="A drone sees the whole site but cannot measure it; a ground robot measures precisely but only what is under its wheels. RefineNet turns that pair into dense, metric aerial depth." />
-    <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101727" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%235eead4' text-anchor='middle'%3EYW%3C/text%3E%3C/svg%3E" />
     <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/cases.css" />
     <script>
       (function () {
         var root = document.documentElement;
@@ -67,22 +68,26 @@
           <span lang="en">All projects</span><span lang="zh">全部项目</span>
         </a>
 
-        <p class="proj-kicker"><span lang="en">IROS 2026 · First author</span><span lang="zh">IROS 2026 · 第一作者</span></p>
-        <h1 class="proj-title"><span lang="en">RefineNet — cross-view depth completion</span><span lang="zh">RefineNet —— 跨视角深度补全</span></h1>
-        <p class="proj-lede"><span lang="en">A drone sees the whole site but cannot measure it; a ground robot measures precisely but only what is under its wheels. RefineNet turns that pair into dense, <strong>metric</strong> aerial depth.</span><span lang="zh">无人机看得到全场，却量不出尺度；无人车量得准，却只看得到脚下。RefineNet 把两者结合，输出稠密的<strong>度量航拍深度</strong>。</span></p>
-        <div class="proj-links"><a class="btn" href="https://github.com/HITSZ-NRSL/RefineNet"><span lang="en">Code on GitHub</span><span lang="zh">GitHub 代码</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+        <header class="case-intro">
+          <div class="case-heading"><p class="proj-kicker"><span lang="en">IROS 2026 · First author</span><span lang="zh">IROS 2026 · 第一作者</span></p>
+            <h1 class="proj-title"><span lang="en">RefineNet</span><span lang="zh">空地协同深度补全</span></h1>
+          </div>
+          <figure class="case-lead">
+            <video controls playsinline preload="none" poster="../assets/img/covers/refinenet.webp" aria-label="Reconstruction experiment · aerial image and predicted depth"><source src="../assets/video/refinenet.mp4" type="video/mp4" /></video>
+            <figcaption><span lang="en">Reconstruction experiment · aerial image and predicted depth</span><span lang="zh">重建实验 · 航拍建筑与预测深度</span></figcaption>
+          </figure>
+          <div class="case-summary">
+            <p class="proj-lede"><span lang="en">A drone sees the whole site but cannot measure it; a ground robot measures precisely but only what is under its wheels. RefineNet turns that pair into dense, <strong>metric</strong> aerial depth.</span><span lang="zh">无人机看得到全场，却量不出尺度；无人车量得准，却只看得到脚下。RefineNet 把两者结合，输出稠密的<strong>度量航拍深度</strong>。</span></p>
+            <div class="proj-links"><a class="btn" href="https://github.com/HITSZ-NRSL/RefineNet"><span lang="en">Code on GitHub</span><span lang="zh">GitHub 代码</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
           <a class="btn btn--ghost" href="../index.html#publications"><span lang="en">Citation</span><span lang="zh">论文引用</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
-
+          </div>
+        </header>
         <dl class="proj-meta">
           <div><dt><span lang="en">Role</span><span lang="zh">角色</span></dt><dd><span lang="en">First author</span><span lang="zh">第一作者</span></dd></div>
           <div><dt><span lang="en">Venue</span><span lang="zh">发表</span></dt><dd><span lang="en">IROS 2026</span><span lang="zh">IROS 2026</span></dd></div>
           <div><dt><span lang="en">Focus</span><span lang="zh">方向</span></dt><dd><span lang="en">Cross-view depth · 3D reconstruction</span><span lang="zh">跨视角深度 · 三维重建</span></dd></div>
         </dl>
-<figure class="proj-hero">
-          <img src="../assets/img/projects/refinenet-framework.webp" alt="RefineNet system overview" width="1400" height="800" loading="eager" decoding="async" />
-          <figcaption><span lang="en">System overview — sparse ground LiDAR plus a monocular aerial image</span><span lang="zh">系统框架 —— 稀疏地面 LiDAR + 单目航拍图像</span></figcaption>
-        </figure>
-<section class="proj-sec" id="s01">
+        <section class="proj-sec" id="s01">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">01</span>
             <h2><span lang="en">Motivation</span><span lang="zh">动机</span></h2>
@@ -109,6 +114,10 @@
             <figcaption><span lang="en">Key design choices</span><span lang="zh">关键设计</span></figcaption>
           </figure>
         </div>
+        <figure class="proj-hero case-figure">
+          <img src="../assets/img/projects/refinenet-framework.webp" alt="RefineNet system overview" width="1400" height="800" loading="lazy" decoding="async" />
+          <figcaption><span lang="en">System overview — sparse ground LiDAR plus a monocular aerial image</span><span lang="zh">系统框架 —— 稀疏地面 LiDAR + 单目航拍图像</span></figcaption>
+        </figure>
         </section>
         <section class="proj-sec" id="s03">
           <header class="proj-sec__head">
@@ -134,16 +143,6 @@
               <img src="../assets/img/iros2026-fig5b.webp" alt="Building façade reconstruction comparison" loading="lazy" decoding="async" />
             </div>
             <figcaption><span lang="en">Reconstruction detail across methods; boxes mark the same façade</span><span lang="zh">不同方法的重建立面细节，红框标出同一处结构</span></figcaption>
-          </figure>
-        </div>
-        <div class="proj-videos">
-          <figure class="proj-video">
-            <div class="plate">
-              <video controls playsinline preload="none" poster="../assets/video/refinenet.jpg">
-                <source src="../assets/video/refinenet.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <figcaption><span lang="en">Reconstruction demo from the same pipeline</span><span lang="zh">同一套流程的重建演示</span></figcaption>
           </figure>
         </div>
         </section>

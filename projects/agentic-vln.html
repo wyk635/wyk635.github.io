@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>An agent that plans, remembers, and looks back · Yike Wu</title>
     <meta name="description" content="“Tidy the living room” is not a navigation command. It needs an agent that plans, remembers what it has seen, explores, and calls the right tool at the right moment." />
-    <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101727" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%235eead4' text-anchor='middle'%3EYW%3C/text%3E%3C/svg%3E" />
     <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/cases.css" />
     <script>
       (function () {
         var root = document.documentElement;
@@ -67,21 +68,25 @@
           <span lang="en">All projects</span><span lang="zh">全部项目</span>
         </a>
 
-        <p class="proj-kicker"><span lang="en">Internship · X Square Robot</span><span lang="zh">实习 · 自变量机器人</span></p>
-        <h1 class="proj-title"><span lang="en">An agent that plans, remembers, and looks back</span><span lang="zh">会规划、会记忆的导航智能体</span></h1>
-        <p class="proj-lede"><span lang="en">“Tidy the living room” is not a navigation command. It needs an agent that plans, remembers what it has seen, explores, and calls the right tool at the right moment.</span><span lang="zh">「把客厅收拾一下」不是一条导航指令。它需要一个会规划、记得自己看过什么、会主动探索、并在合适时机调用合适工具的 Agent。</span></p>
-        <div class="proj-links"><a class="btn btn--ghost" href="../index.html#experience"><span lang="en">Experience</span><span lang="zh">实习经历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
-
+        <header class="case-intro">
+          <div class="case-heading"><p class="proj-kicker"><span lang="en">Internship · X Square Robot</span><span lang="zh">实习 · 自变量机器人</span></p>
+            <h1 class="proj-title"><span lang="en">Long-horizon navigation</span><span lang="zh">长程具身导航</span></h1>
+          </div>
+          <figure class="case-lead">
+            <video controls playsinline preload="none" poster="../assets/img/covers/agentic-vln.webp" aria-label="Hardware demonstration · the coffee task"><source src="../assets/video/vln-coffee.mp4" type="video/mp4" /></video>
+            <figcaption><span lang="en">Hardware demonstration · the coffee task</span><span lang="zh">真机演示 · 取咖啡任务</span></figcaption>
+          </figure>
+          <div class="case-summary">
+            <p class="proj-lede"><span lang="en">“Tidy the living room” is not a navigation command. It needs an agent that plans, remembers what it has seen, explores, and calls the right tool at the right moment.</span><span lang="zh">「把客厅收拾一下」不是一条导航指令。它需要一个会规划、记得自己看过什么、会主动探索、并在合适时机调用合适工具的 Agent。</span></p>
+            <div class="proj-links"><a class="btn btn--ghost" href="../index.html#experience"><span lang="en">Experience</span><span lang="zh">实习经历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
+          </div>
+        </header>
         <dl class="proj-meta">
           <div><dt><span lang="en">Role</span><span lang="zh">角色</span></dt><dd><span lang="en">Algorithm intern</span><span lang="zh">算法实习生</span></dd></div>
           <div><dt><span lang="en">Venue</span><span lang="zh">单位</span></dt><dd><span lang="en">X Square Robot · Spatial Mobility</span><span lang="zh">自变量机器人 · 空间移动与计算部</span></dd></div>
           <div><dt><span lang="en">Period</span><span lang="zh">时间</span></dt><dd><span lang="en">2026.04 — now</span><span lang="zh">2026.04 — 至今</span></dd></div>
         </dl>
-<figure class="proj-hero">
-          <img src="../assets/img/projects/vln-architecture.webp" alt="Agentic VLN architecture" width="1400" height="800" loading="eager" decoding="async" />
-          <figcaption><span lang="en">Agentic VLN — the agent schedules navigation and tool modules</span><span lang="zh">Agentic VLN —— Agent 调度导航与工具模块</span></figcaption>
-        </figure>
-<section class="proj-sec" id="s01">
+        <section class="proj-sec" id="s01">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">01</span>
             <h2><span lang="en">Motivation</span><span lang="zh">动机</span></h2>
@@ -108,6 +113,10 @@
             <figcaption><span lang="en">Online scene graph used for state tracking</span><span lang="zh">用于状态跟踪的在线 scene graph</span></figcaption>
           </figure>
         </div>
+        <figure class="proj-hero case-figure">
+          <img src="../assets/img/projects/vln-architecture.webp" alt="Agentic VLN architecture" width="1400" height="800" loading="lazy" decoding="async" />
+          <figcaption><span lang="en">Agentic VLN — the agent schedules navigation and tool modules</span><span lang="zh">Agentic VLN —— Agent 调度导航与工具模块</span></figcaption>
+        </figure>
         </section>
         <section class="proj-sec" id="s03">
           <header class="proj-sec__head">
@@ -115,8 +124,8 @@
             <h2><span lang="en">Results</span><span lang="zh">效果</span></h2>
           </header>
           <div class="proj-sec__body">
-            <div lang="en"><p>Validated on a real mobile robot (whole-floor tidying, fetching a drink) and in simulation (finding the fridge). The clips below are from those runs. The code is not public — this is company work.</p></div>
-            <div lang="zh"><p>在真机（全屋捡垃圾、倒咖啡）和仿真（找冰箱）上完成验证。下面几段是当时的记录。代码没有公开 —— 这是公司的项目。</p></div>
+            <div lang="en"><p>Validated on a real mobile robot (whole-floor tidying, fetching a drink) and in simulation (finding the fridge). The opening video shows the coffee task. The recording below shows whole-floor tidying.</p></div>
+            <div lang="zh"><p>在真机（全屋捡垃圾、倒咖啡）和仿真（找冰箱）上完成验证。页首视频记录取咖啡任务，下方视频记录全层清理任务。</p></div>
           </div>
         <div class="proj-figs">
           <figure class="proj-figure">
@@ -124,7 +133,7 @@
             <figcaption><span lang="en">Navigation and tool calls during whole-floor tidying</span><span lang="zh">全层捡垃圾任务中的导航与工具调用流程</span></figcaption>
           </figure>
         </div>
-        <div class="proj-videos proj-videos--two">
+        <div class="proj-videos">
           <figure class="proj-video">
             <div class="plate">
               <video controls playsinline preload="none" poster="../assets/video/vln-tidy.jpg">
@@ -133,14 +142,7 @@
             </div>
             <figcaption><span lang="en">Real robot: whole-floor tidying</span><span lang="zh">真机：全屋捡垃圾</span></figcaption>
           </figure>
-          <figure class="proj-video">
-            <div class="plate">
-              <video controls playsinline preload="none" poster="../assets/video/vln-coffee.jpg">
-                <source src="../assets/video/vln-coffee.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <figcaption><span lang="en">Real robot: fetching a drink</span><span lang="zh">真机：帮我倒杯咖啡</span></figcaption>
-          </figure>
+
         </div>
         </section>
         <nav class="proj-nav" aria-label="Project navigation"><a class="prev" href="active-reconstruction.html"><small><span lang="en">Previous</span><span lang="zh">上一个</span></small><span><span lang="en">Learning where to look next</span><span lang="zh">主动重建：下一步该看哪儿</span></span></a>
