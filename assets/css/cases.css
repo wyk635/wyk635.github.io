@@ -29,3 +29,29 @@
   .case-summary .proj-links { margin-top: 1rem; }
   .proj-meta { grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); }
 }
+
+.report-nav, .report-section { max-width: 56rem; margin-inline: auto; }
+.report-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; padding-block: 1.4rem; }
+.report-nav a { color: var(--accent); text-decoration: underline; text-underline-offset: .25rem; }
+.report-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.report-section h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+.report-section > p { max-width: 75ch; color: var(--ink-2); }
+.report-flow { margin: 1.4rem 0 0; border: 1px solid var(--line); padding: clamp(1rem,2.2vw,1.5rem); border-radius: .7rem; background: var(--bg-2); }
+.report-flow figcaption { font-weight: 650; }
+.report-flow ol { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.6rem; list-style: none; padding: 0; margin: 1rem 0; }
+.report-flow li { position: relative; border-top: 2px solid var(--accent); padding: .65rem .25rem; }
+.report-flow li:not(:last-child)::after { content: "→"; position: absolute; color: var(--accent); top: .65rem; right: -1.3rem; }
+.report-flow li div, .report-flow p, .report-demo figcaption { font-size: .92rem; color: var(--ink-2); }
+.report-flow p { border-top: 1px solid var(--line); padding-top: .65rem; }
+.tool-table { margin: 1rem 0; width: 100%; border-collapse: collapse; line-height: 1.65; }
+.tool-table th, .tool-table td { text-align: left; padding: .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tool-table th { background: var(--surface); color: var(--accent); }
+.demo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.2rem 0; }
+.report-demo { margin: 0; }
+.report-demo video { width: 100%; aspect-ratio: 16/9; background: #131b2b; border-radius: .5rem; }
+@media (max-width: 650px) {
+  .demo-grid, .report-flow ol { grid-template-columns: minmax(0,1fr); }
+  .report-flow ol { gap: 1rem; }
+  .report-flow li:not(:last-child)::after { content: "↓"; right: .25rem; top: auto; bottom: -.85rem; }
+  .tool-table th,.tool-table td { padding: .45rem; font-size: .92rem; }
+}
