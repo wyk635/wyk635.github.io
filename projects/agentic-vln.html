@@ -94,11 +94,11 @@
         <section class="proj-sec" id="s02">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">02</span>
-            <h2><span lang="en">What I built</span><span lang="zh">做了什么</span></h2>
+            <h2><span lang="en">Memory and spatial understanding</span><span lang="zh">记忆与空间理解</span></h2>
           </header>
           <div class="proj-sec__body">
-            <div lang="en"><ul><li>An agent that schedules the underlying navigation stack (classical and learned, including VLN) and calls tool modules when a task needs them.</li><li>ReAct-style reasoning with episodic memory, reflection and active exploration, for multi-turn long-horizon tasks.</li><li>An online scene graph that keeps the room and object state current while the robot moves.</li></ul></div>
-            <div lang="zh"><ul><li>Agent 负责调度底层导航（传统 / 学习式，包括 VLN），并在任务需要时调用工具模块。</li><li>ReAct 式推理，配合情节记忆、反思与主动探索，支撑多轮长时程任务。</li><li>在线 scene graph，让房间与物体状态在机器人移动过程中保持最新。</li></ul></div>
+            <div lang="en"><p>I developed memory, exploration and spatial-understanding modules for multi-turn navigation. The agent calls the navigation stack and other tools as a task unfolds. Offline and online scene graphs organize rooms and objects, giving the agent context when it searches again.</p></div>
+            <div lang="zh"><p>我负责记忆、探索与空间理解模块的开发。面对多轮任务，智能体按需调用导航栈和工具。离线与在线场景图组织房间和物体信息，为下一轮搜索提供空间上下文。</p></div>
           </div>
         <div class="proj-figs">
           <figure class="proj-figure">
@@ -118,6 +118,12 @@
             <div lang="en"><p>Validated on a real mobile robot (whole-floor tidying, fetching a drink) and in simulation (finding the fridge). The clips below are from those runs. The code is not public — this is company work.</p></div>
             <div lang="zh"><p>在真机（全屋捡垃圾、倒咖啡）和仿真（找冰箱）上完成验证。下面几段是当时的记录。代码没有公开 —— 这是公司的项目。</p></div>
           </div>
+        <div class="proj-figs">
+          <figure class="proj-figure">
+            <div class="plate"><img src="../assets/img/projects/vln-tidy.webp" alt="Navigation and tool calls for whole-floor tidying" loading="lazy" /></div>
+            <figcaption><span lang="en">Navigation and tool calls during whole-floor tidying</span><span lang="zh">全层捡垃圾任务中的导航与工具调用流程</span></figcaption>
+          </figure>
+        </div>
         <div class="proj-videos proj-videos--two">
           <figure class="proj-video">
             <div class="plate">

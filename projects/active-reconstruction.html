@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learning where to look next · Yike Wu</title>
-    <meta name="description" content="Reconstructing a large scene with 3D/2D Gaussian splatting is a trade-off between flight time and coverage. I learn a policy that decides where to look next." />
+    <meta name="description" content="A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see." />
     <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%235eead4' text-anchor='middle'%3EYW%3C/text%3E%3C/svg%3E" />
@@ -67,13 +67,13 @@
           <span lang="en">All projects</span><span lang="zh">全部项目</span>
         </a>
 
-        <p class="proj-kicker"><span lang="en">Research · Ongoing</span><span lang="zh">科研 · 进行中</span></p>
+        <p class="proj-kicker"><span lang="en">Master’s thesis</span><span lang="zh">硕士论文</span></p>
         <h1 class="proj-title"><span lang="en">Learning where to look next</span><span lang="zh">主动重建：下一步该看哪儿</span></h1>
-        <p class="proj-lede"><span lang="en">Reconstructing a large scene with 3D/2D Gaussian splatting is a trade-off between flight time and coverage. I learn a policy that decides where to look next.</span><span lang="zh">用 3D/2D 高斯泼溅重建大场景，本质是「采集时间」和「覆盖率」的两难。我训练一个策略，让它决定下一步该看哪儿。</span></p>
+        <p class="proj-lede"><span lang="en">A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see.</span><span lang="zh">无人机从高处俯视，无人车近距离观察低处和遮挡面。两者共享地图，各自选择下一处值得补拍的视点。</span></p>
         <div class="proj-links"><a class="btn btn--ghost" href="../index.html#projects"><span lang="en">All projects</span><span lang="zh">全部项目</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
 
         <dl class="proj-meta">
-          <div><dt><span lang="en">Status</span><span lang="zh">状态</span></dt><dd><span lang="en">Ongoing research</span><span lang="zh">进行中的研究</span></dd></div>
+          <div><dt><span lang="en">Status</span><span lang="zh">状态</span></dt><dd><span lang="en">Chapters 3–4</span><span lang="zh">第 3、4 章</span></dd></div>
           <div><dt><span lang="en">Period</span><span lang="zh">时间</span></dt><dd><span lang="en">2026 —</span><span lang="zh">2026 —</span></dd></div>
           <div><dt><span lang="en">Focus</span><span lang="zh">方向</span></dt><dd><span lang="en">Active reconstruction · 3DGS · offline RL</span><span lang="zh">主动重建 · 3DGS · 离线 RL</span></dd></div>
         </dl>
@@ -94,11 +94,11 @@
         <section class="proj-sec" id="s02">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">02</span>
-            <h2><span lang="en">What I built</span><span lang="zh">做了什么</span></h2>
+            <h2><span lang="en">Two ways to choose the next view</span><span lang="zh">两种视点选择方法</span></h2>
           </header>
           <div class="proj-sec__body">
-            <div lang="en"><ul><li>A viewpoint-sampling baseline with topology-aware ordering, used to improve expert trajectories.</li><li>A teacher–BC–RL pipeline: an expert planner generates trajectories, behaviour cloning bootstraps a policy, and offline RL pushes it past the teacher.</li><li>Evaluation under an equal time budget, comparing path length against coverage.</li></ul></div>
-            <div lang="zh"><ul><li>基于视点采样的基线，用拓扑感知的排序改进专家轨迹。</li><li>教师–BC–RL 流水线：专家规划器生成轨迹，行为克隆起步，再用离线强化学习超过教师。</li><li>在相同时长预算下评估，比较路径长度与覆盖率。</li></ul></div>
+            <div lang="en"><p><strong>Viewpoint sampling.</strong> A hybrid 2D Gaussian and voxel map identifies unexplored frontiers and poorly reconstructed surfaces. Each robot scores candidate views by expected gain and travel cost, reserving its target region so the other can work elsewhere.</p><p><strong>Long-horizon planning.</strong> A graph connects robot poses, candidate views and frontiers. A policy learns from expert routes by behaviour cloning, then uses implicit Q-learning (IQL) to account for future observations.</p></div>
+            <div lang="zh"><p><strong>视点采样。</strong>在二维高斯与体素混合地图上，围绕探索边界和低置信度表面生成候选视点。两台机器人各自权衡探索收益、补拍收益和路程，并标记正前往的观测区域，避免重复拍摄。</p><p><strong>长程规划。</strong>用骨架拓扑图连接当前位置、候选视点和探索边界。策略先通过行为克隆学习专家轨迹，再通过隐式 Q 学习（IQL）把后续观测收益纳入当前选择。</p></div>
           </div>
         <div class="proj-figs proj-figs--two">
           <figure class="proj-figure">
@@ -118,11 +118,11 @@
         <section class="proj-sec" id="s03">
           <header class="proj-sec__head">
             <span class="proj-sec__idx">03</span>
-            <h2><span lang="en">Results</span><span lang="zh">效果</span></h2>
+            <h2><span lang="en">Simulation and hardware results</span><span lang="zh">仿真与实物结果</span></h2>
           </header>
           <div class="proj-sec__body">
-            <div lang="en"><p>In the same time budget the learned policy covers more of the scene than the expert planner it was cloned from, and takes a shorter route to get there.</p></div>
-            <div lang="zh"><p>在同样的时间预算里，学出来的策略比它模仿的专家规划器覆盖得更多，路径也更短。</p></div>
+            <div lang="en"><p><strong>Six simulated interiors.</strong> Under equal motion time, the sampling planner averaged 23.71 dB PSNR and 59.1% completeness (thesis Table 3-3).</p><p><strong>Learned policy versus expert.</strong> On unseen simulated scenes the route was about 8% shorter at comparable reconstruction quality. On hardware, coverage increased by 6.4 percentage points in the same time (Chapter 4).</p></div>
+            <div lang="zh"><p><strong>六个室内仿真场景。</strong>在相同运动时间下，视点采样规划器的平均峰值信噪比为 23.71 dB，平均重建完整度为 59.1%（论文表 3-3）。</p><p><strong>学习策略与专家策略对比。</strong>在未见仿真场景中，学习策略以相近的重建质量将总路径缩短约 8%；在实物平台上，相同时间内的覆盖率提高了 6.4 个百分点（第 4 章）。</p></div>
           </div>
         <div class="proj-videos">
           <figure class="proj-video">

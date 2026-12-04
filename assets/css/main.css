@@ -1895,6 +1895,7 @@ html[data-lang="zh"] [lang="en"] {
 }
 
 .proj-hero img {
+  background: white;
   display: block;
   width: 100%;
   height: auto;
@@ -2327,3 +2328,14 @@ html[data-lang="zh"] [lang="en"] {
     color: #000;
   }
 }
+
+.depth-results {
+  width: min(100%, 42rem);
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.depth-results caption { text-align: left; color: var(--ink-2); margin-bottom: .6rem; }
+.depth-results th, .depth-results td { text-align: right; padding: .65rem; border-bottom: 1px solid var(--line); }
+.depth-results th:first-child { text-align: left; }
+.depth-results td:last-child { color: var(--accent); font-weight: 600; }

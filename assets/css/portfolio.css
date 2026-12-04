@@ -37,17 +37,12 @@
 .plate-image {
   display: grid;
   place-items: center;
-  background-color: #101d20;
-  background-image: radial-gradient(#475f60 1px, transparent 1px);
-  background-size: 15px 15px;
-  aspect-ratio: 1.65;
+  padding: .85rem;
+  background: white;
 }
-.reconstruction {
-  width: min(90%, 360px);
-  aspect-ratio: 1.42;
-  background: url("../img/iros2026.webp") left top / 400% auto no-repeat;
-  mix-blend-mode: screen;
-}
+.reconstruction { width: 100%; height: auto; display: block; }
+.card__media--figure { background: white; }
+.card__media--figure img { width: 100%; height: 100%; object-fit: contain; padding: .65rem; }
 .plate-caption {
   display: flex;
   align-items: end;
@@ -103,8 +98,6 @@ body:has(.cv[open]) { overflow: hidden; }
 .cv-entry .tl__desc { font-size: .95rem; }
 @media (max-width: 760px) {
   .hero__inner { grid-template-columns: minmax(0, 1fr); }
-  .plate-image { aspect-ratio: 2.2; overflow: hidden; }
-  .reconstruction { width: 62%; }
 }
 @media print {
   body:has(.cv[open]) { overflow: visible; background: white; }
