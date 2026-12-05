@@ -11,7 +11,7 @@
     <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/main.css" />
-    <link rel="stylesheet" href="../assets/css/cases.css" />
+    <link rel="stylesheet" href="../assets/css/cases.css?v=trial-compare" />
     <script>
       (function () {
         var root = document.documentElement;
@@ -68,36 +68,39 @@
           <span lang="en">All projects</span><span lang="zh">全部项目</span>
         </a>
 
-        <header class="case-intro">
-          <div class="case-heading"><p class="proj-kicker"><span lang="en">Master’s thesis</span><span lang="zh">硕士论文</span></p>
-            <h1 class="proj-title"><span lang="en">Cooperative reconstruction</span><span lang="zh">空地协同主动重建</span></h1>
-          </div>
-          <figure class="case-lead">
-            <video controls playsinline preload="none" poster="../assets/video/field-reconstruction-131701.jpg" aria-label="Hardware experiment 131701">
-              <source src="../assets/video/field-reconstruction-131701.mp4" type="video/mp4">
-            </video>
-            <figcaption><span lang="en">Hardware run 131701 · onboard views, reconstruction and external cameras</span><span lang="zh">实物实验 131701 · 机载视角、在线重建与场外机位</span></figcaption>
-          </figure>
-          <div class="case-summary">
-            <p class="proj-lede"><span lang="en">A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see.</span><span lang="zh">无人机从高处俯视，无人车近距离观察低处和遮挡面。两者共享地图，各自选择下一处值得补拍的视点。</span></p>
-            <div class="proj-links"><a class="btn btn--ghost" href="#field-trials"><span lang="en">View second run</span><span lang="zh">看第二组实验</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
-          </div>
+        <header class="trial-intro case-heading">
+          <p class="proj-kicker"><span lang="en">Master’s thesis</span><span lang="zh">硕士论文</span></p>
+          <h1 class="proj-title"><span lang="en">Cooperative reconstruction</span><span lang="zh">空地协同主动重建</span></h1>
+          <p class="proj-lede"><span lang="en">A UAV and a ground robot share a map. Watch how their routes change when a learned policy chooses the next viewpoint in the same arena.</span><span lang="zh">无人机与地面车共享一张地图。在同一组隔断间，对照两种方法怎样选择下一个视点，以及两台机器人怎样分头补拍。</span></p>
         </header>
+        <section id="field-trials" class="trial-section" aria-labelledby="trial-heading">
+          <div class="trial-toolbar">
+            <h2 id="trial-heading"><span lang="en">Hardware comparison</span><span lang="zh">实物实验对比</span></h2>
+            <button type="button" class="btn btn--ghost" id="play-trials" hidden><span lang="en">Play both from start</span><span lang="zh">同时从头播放</span></button>
+          </div>
+          <div class="trial-grid">
+            <figure class="trial">
+              <figcaption id="trial-131701"><span lang="en">Traditional viewpoint sampling</span><span lang="zh">传统视点采样</span></figcaption>
+              <video aria-labelledby="trial-131701" controls playsinline preload="none" poster="../assets/video/field-reconstruction-131701.jpg?v=2">
+                <source src="../assets/video/field-reconstruction-131701.mp4?v=2" type="video/mp4">
+              </video>
+              <p><span lang="en">Combined path 42.9 m · Coverage 82.9%</span><span lang="zh">双机总路径 42.9 米 · 覆盖率 82.9%</span></p>
+            </figure>
+            <figure class="trial">
+              <figcaption id="trial-140"><span lang="en">Offline reinforcement learning (IQL)</span><span lang="zh">离线强化学习（IQL）</span></figcaption>
+              <video aria-labelledby="trial-140" controls playsinline preload="none" poster="../assets/video/field-reconstruction-140.jpg?v=2">
+                <source src="../assets/video/field-reconstruction-140.mp4?v=2" type="video/mp4">
+              </video>
+              <p><span lang="en">Combined path 42.6 m · Coverage 89.3%</span><span lang="zh">双机总路径 42.6 米 · 覆盖率 89.3%</span></p>
+            </figure>
+          </div>
+          <p class="trial-note"><span lang="en">Upper left: UAV and ground cameras. Upper right: live reconstruction and both paths. The lower views show the robots in the arena. Path length and coverage are from thesis Fig. 4-8.</span><span lang="zh">每段录像的左上是无人机与地面车的机载画面，右上是在线重建与双机轨迹，下方是场外双机位。总路径与覆盖率取自论文图 4-8。</span></p>
+        </section>
         <dl class="proj-meta">
           <div><dt><span lang="en">Thesis</span><span lang="zh">论文章节</span></dt><dd><span lang="en">Chapters 3–4</span><span lang="zh">第 3、4 章</span></dd></div>
           <div><dt><span lang="en">Year</span><span lang="zh">年份</span></dt><dd><span lang="en">2026</span><span lang="zh">2026</span></dd></div>
           <div><dt><span lang="en">Focus</span><span lang="zh">方向</span></dt><dd><span lang="en">Active reconstruction · 2DGS · offline RL</span><span lang="zh">主动重建 · 2DGS · 离线 RL</span></dd></div>
         </dl>
-        <section class="proj-sec" id="field-trials">
-          <header class="proj-sec__head"><h2><span lang="en">Inside the test arena</span><span lang="zh">实物实验现场</span></h2></header>
-          <div class="proj-sec__body"><p><span lang="en">Partitions hide different surfaces from the two robots. In each recording, the upper-left views show the UAV and ground robot, the upper right shows the evolving 2D Gaussian reconstruction, and the two lower cameras show the arena. Follow the coloured trajectories as the robots move around the partitions.</span><span lang="zh">隔断让两台机器人看到不同的表面。两段录像的左上依次是无人机和地面车画面，右上是实时更新的二维高斯重建，下方两个固定机位记录场内运动。对照彩色轨迹，可以看到机器人绕过隔断后，哪些表面得到了补拍。</span></p></div>
-          <figure class="proj-hero field-recording">
-            <video controls playsinline preload="none" poster="../assets/video/field-reconstruction-140.jpg" aria-label="Hardware experiment 140">
-              <source src="../assets/video/field-reconstruction-140.mp4" type="video/mp4">
-            </video>
-            <figcaption><span lang="en">Hardware run 140 · onboard views, reconstruction and external cameras</span><span lang="zh">实物实验 140 · 机载视角、在线重建与场外机位</span></figcaption>
-          </figure>
-        </section>
         <section class="proj-sec" id="s01">
           <header class="proj-sec__head"><h2><span lang="en">How the platforms divide the work</span><span lang="zh">空地平台如何分工</span></h2></header>
           <div class="proj-sec__body"><p><span lang="en">The aerial platform can see over a partition; the ground robot can inspect its lower surfaces at close range. The two planners share intended observation regions so that travel time goes toward missing views.</span><span lang="zh">无人机能越过隔断观察高处，地面车能靠近低处表面。两台机器人共享各自准备观测的区域，为仍缺少视角的位置留出补拍时间。</span></p></div>
@@ -164,6 +167,17 @@
       <span id="toastText"></span>
     </div>
 
+    <script>
+      const playTrials = document.getElementById("play-trials");
+      const trials = [...document.querySelectorAll(".trial video")];
+      playTrials.hidden = false;
+      playTrials.addEventListener("click", () => {
+        trials.forEach(video => {
+          video.currentTime = 0;
+          video.play().catch(() => { /* Native controls also support independent playback. */ });
+        });
+      });
+    </script>
     <script src="../assets/js/main.js" defer></script>
   </body>
 </html>
