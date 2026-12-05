@@ -61,7 +61,7 @@
       </div>
     </header>
 
-    <main id="main" class="proj-main">
+    <main id="main" class="proj-main reconstruction-case">
       <div class="wrap">
         <a class="crumbs" href="../index.html#projects">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
@@ -73,12 +73,14 @@
             <h1 class="proj-title"><span lang="en">Cooperative reconstruction</span><span lang="zh">空地协同主动重建</span></h1>
           </div>
           <figure class="case-lead">
-            <video controls playsinline preload="none" poster="../assets/video/active-recon.jpg" aria-label="Paired observations from the aerial and ground platforms"><source src="../assets/video/active-recon.mp4" type="video/mp4" /></video>
-            <figcaption><span lang="en">Paired observations from the aerial and ground platforms</span><span lang="zh">空中与地面平台的双视角观测</span></figcaption>
+            <video controls playsinline preload="none" poster="../assets/video/field-reconstruction-131701.jpg" aria-label="Hardware experiment 131701">
+              <source src="../assets/video/field-reconstruction-131701.mp4" type="video/mp4">
+            </video>
+            <figcaption><span lang="en">Hardware run 131701 · onboard views, reconstruction and external cameras</span><span lang="zh">实物实验 131701 · 机载视角、在线重建与场外机位</span></figcaption>
           </figure>
           <div class="case-summary">
             <p class="proj-lede"><span lang="en">A UAV and a ground robot share a map. Each chooses its next viewpoint to cover surfaces the other platform is unlikely to see.</span><span lang="zh">无人机从高处俯视，无人车近距离观察低处和遮挡面。两者共享地图，各自选择下一处值得补拍的视点。</span></p>
-            <div class="proj-links"><a class="btn btn--ghost" href="#s03"><span lang="en">Experiment results</span><span lang="zh">实验结果</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
+            <div class="proj-links"><a class="btn btn--ghost" href="#field-trials"><span lang="en">View second run</span><span lang="zh">看第二组实验</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></div>
           </div>
         </header>
         <dl class="proj-meta">
@@ -86,16 +88,20 @@
           <div><dt><span lang="en">Year</span><span lang="zh">年份</span></dt><dd><span lang="en">2026</span><span lang="zh">2026</span></dd></div>
           <div><dt><span lang="en">Focus</span><span lang="zh">方向</span></dt><dd><span lang="en">Active reconstruction · 2DGS · offline RL</span><span lang="zh">主动重建 · 2DGS · 离线 RL</span></dd></div>
         </dl>
+        <section class="proj-sec" id="field-trials">
+          <header class="proj-sec__head"><h2><span lang="en">Inside the test arena</span><span lang="zh">实物实验现场</span></h2></header>
+          <div class="proj-sec__body"><p><span lang="en">Partitions hide different surfaces from the two robots. In each recording, the upper-left views show the UAV and ground robot, the upper right shows the evolving 2D Gaussian reconstruction, and the two lower cameras show the arena. Follow the coloured trajectories as the robots move around the partitions.</span><span lang="zh">隔断让两台机器人看到不同的表面。两段录像的左上依次是无人机和地面车画面，右上是实时更新的二维高斯重建，下方两个固定机位记录场内运动。对照彩色轨迹，可以看到机器人绕过隔断后，哪些表面得到了补拍。</span></p></div>
+          <figure class="proj-hero field-recording">
+            <video controls playsinline preload="none" poster="../assets/video/field-reconstruction-140.jpg" aria-label="Hardware experiment 140">
+              <source src="../assets/video/field-reconstruction-140.mp4" type="video/mp4">
+            </video>
+            <figcaption><span lang="en">Hardware run 140 · onboard views, reconstruction and external cameras</span><span lang="zh">实物实验 140 · 机载视角、在线重建与场外机位</span></figcaption>
+          </figure>
+        </section>
         <section class="proj-sec" id="s01">
-          <header class="proj-sec__head">
-            <span class="proj-sec__idx">01</span>
-            <h2><span lang="en">Motivation</span><span lang="zh">动机</span></h2>
-          </header>
-          <div class="proj-sec__body">
-            <div lang="en"><p>With a fixed time budget, <em>where</em> the robot looks matters more than how good each frame is. Hand-designed coverage patterns are safe, but they do not know what has already been reconstructed well.</p></div>
-            <div lang="zh"><p>在固定时间预算下，机器人<em>看哪里</em>比单帧质量更重要。人工设计的覆盖路径很稳妥，但它并不知道哪一块已经重建得足够好了。</p></div>
-          </div>
-        <figure class="proj-hero case-figure">
+          <header class="proj-sec__head"><h2><span lang="en">How the platforms divide the work</span><span lang="zh">空地平台如何分工</span></h2></header>
+          <div class="proj-sec__body"><p><span lang="en">The aerial platform can see over a partition; the ground robot can inspect its lower surfaces at close range. The two planners share intended observation regions so that travel time goes toward missing views.</span><span lang="zh">无人机能越过隔断观察高处，地面车能靠近低处表面。两台机器人共享各自准备观测的区域，为仍缺少视角的位置留出补拍时间。</span></p></div>
+          <figure class="proj-hero case-figure">
             <img src="../assets/img/covers/active-scene.webp" alt="Illustrated cutaway of two robots observing an indoor partition" loading="lazy" />
             <figcaption><span lang="en">Complementary viewpoints in the indoor test layout (illustration).</span><span lang="zh">空地平台从不同高度观察隔断表面。室内试验场布局示意。</span></figcaption>
           </figure>
@@ -133,10 +139,7 @@
             <div lang="en"><p><strong>Six simulated interiors.</strong> Under equal motion time, the sampling planner averaged 23.71 dB PSNR and 59.1% completeness (thesis Table 3-3).</p><p><strong>Learned policy versus expert.</strong> On unseen simulated scenes the route was about 8% shorter at comparable reconstruction quality. On hardware, coverage increased by 6.4 percentage points in the same time (Chapter 4).</p></div>
             <div lang="zh"><p><strong>六个室内仿真场景。</strong>在相同运动时间下，视点采样规划器的平均峰值信噪比为 23.71 dB，平均重建完整度为 59.1%（论文表 3-3）。</p><p><strong>学习策略与专家策略对比。</strong>在未见仿真场景中，学习策略以相近的重建质量将总路径缩短约 8%；在实物平台上，相同时间内的覆盖率提高了 6.4 个百分点（第 4 章）。</p></div>
           </div>
-        <figure class="proj-hero case-figure">
-          <img src="../assets/img/projects/active-curves.webp" alt="Path length and coverage curves" width="1400" height="800" loading="lazy" decoding="async" />
-          <figcaption><span lang="en">Path length against coverage under an equal time budget (grey: teacher, blue: BC, red: RL)</span><span lang="zh">相同时长下的路径长度 / 覆盖率曲线（灰：教师，蓝：BC，红：RL）</span></figcaption>
-        </figure>
+
         </section>
         <nav class="proj-nav" aria-label="Project navigation"><a class="prev" href="refinenet.html"><small><span lang="en">Previous</span><span lang="zh">上一个</span></small><span><span lang="en">RefineNet — cross-view depth completion</span><span lang="zh">RefineNet —— 跨视角深度补全</span></span></a>
           <a class="next" href="agentic-vln.html"><small><span lang="en">Next</span><span lang="zh">下一个</span></small><span><span lang="en">An agent that plans, remembers, and looks back</span><span lang="zh">会规划、会记忆的导航智能体</span></span></a></nav>

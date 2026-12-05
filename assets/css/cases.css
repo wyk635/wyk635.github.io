@@ -74,3 +74,13 @@
 .architecture-figure a span { display: inline-block; margin-top: .5rem; color: var(--accent); text-decoration: underline; font-size: .9rem; }
 .rsi-demo { margin-block: 1.5rem; }
 .rsi-demo video { aspect-ratio: 1844/930; }
+
+.reconstruction-case .case-lead video, .field-recording video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2008/1514;
+  object-fit: contain;
+  background: #131b2b;
+}
+#field-trials { scroll-margin-top: calc(var(--header-h) + 1rem); }
