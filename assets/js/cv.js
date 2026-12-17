@@ -23,6 +23,9 @@
     addEntry(document.getElementById("cvPapers"), paper, ["h3", ".pub__authors", ".pub__venue", ".pub__flag"]);
   }
 
+  const submissions = document.querySelector("#publications .submitted-papers");
+  if (submissions) document.getElementById("cvPapers").after(submissions.cloneNode(true));
+
   const trigger = document.getElementById("openCV");
   trigger.removeAttribute("download");
   trigger.removeAttribute("target");

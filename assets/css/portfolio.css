@@ -132,3 +132,18 @@ body:has(.cv[open]) { overflow: hidden; }
 .gallery-paper .card__body { background: var(--surface); border-left: 3px solid var(--accent); padding: clamp(1.1rem, 2.4vw, 2rem); }
 @media (max-width: 680px) { #projectGrid { grid-template-columns: minmax(0,1fr); } }
 #ral-paper { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+.submitted-papers { margin-top: 2rem; }
+.submitted-papers h3 { font-size: 1.12rem; color: var(--accent); break-after: avoid; }
+.submitted-papers ul { list-style: none; padding: 0; margin: .75rem 0 0; }
+.submitted-papers li { border-top: 1px solid var(--line); padding: 1.2rem 0; break-inside: avoid; }
+.submitted-papers h4 { font: 600 1.1rem/1.4 var(--font-display); }
+.submitted-papers .pub__venue strong { font-style: normal; color: var(--accent); }
+.cv-paper .submitted-papers li { padding: .75rem 0; }
+.cv-paper .submitted-papers h4 { font-size: 1.05rem; }
+#publications .sec-head__note { display: block; letter-spacing: 0; }
+@media (max-width: 480px) {
+  #publications .sec-head { flex-wrap: wrap; gap: .5rem; }
+  #publications .sec-head__note { flex-basis: 100%; }
+}
+.submitted-papers .submission-status { white-space: nowrap; }
