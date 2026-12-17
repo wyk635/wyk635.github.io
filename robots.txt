@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /cv/*/assets/img/
-Disallow: /cv/*/assets/video/
-Disallow: /cv/*/assets/*.pdf
+Disallow: /*/assets/img/
+Disallow: /*/assets/video/
+Disallow: /*/assets/*.pdf
