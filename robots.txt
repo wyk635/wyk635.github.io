@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
-
-# No sitemap: this is a single page. Everything public lives at "/".
+Disallow: /cv/*/assets/img/
+Disallow: /cv/*/assets/video/
+Disallow: /cv/*/assets/*.pdf
