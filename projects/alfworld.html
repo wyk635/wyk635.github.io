@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALFWorld · Embodied agent post-training · Yike Wu</title>
+    <meta name="description" content="Supervised fine-tuning and preference optimization for household tasks in the ALFWorld text environment." />
+    <meta name="theme-color" content="#101727" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%235eead4' text-anchor='middle'%3EYW%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/cases.css" />
+    <link rel="stylesheet" href="../assets/css/alfworld.css?v=2" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var stored = null;
+        try { stored = localStorage.getItem("yw-theme"); } catch (e) {}
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        root.dataset.theme = stored || (prefersLight ? "light" : "dark");
+        var lang = null;
+        try { lang = localStorage.getItem("yw-lang"); } catch (e) {}
+        var forced = /[?&]lang=(zh|en)\b/.exec(location.search);
+        if (forced) lang = forced[1];
+        if (!lang) lang = (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+        root.dataset.lang = lang === "zh" ? "zh" : "en";
+        root.setAttribute("lang", root.dataset.lang === "zh" ? "zh-CN" : "en");
+      })();
+    </script>
+    <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap">
+        <a class="brand" href="../index.html" aria-label="Yike Wu — home">
+          <span class="brand__mark" aria-hidden="true">YW</span>
+          <span class="brand__text">
+            <span class="brand__name">Yike Wu</span>
+            <span class="brand__sub">HIT Shenzhen</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a class="nav__link" href="../index.html#about"><span class="nav__num">01</span><span lang="en">About</span><span lang="zh">关于</span></a>
+          <a class="nav__link" href="../index.html#projects"><span class="nav__num">02</span><span lang="en">Projects</span><span lang="zh">项目</span></a>
+          <a class="nav__link" href="../index.html#publications"><span class="nav__num">03</span><span lang="en">Publications</span><span lang="zh">论文</span></a>
+          <a class="nav__link" href="../index.html#experience"><span class="nav__num">04</span><span lang="en">Experience</span><span lang="zh">经历</span></a>
+          <a class="nav__link" href="../index.html#contact"><span class="nav__num">05</span><span lang="en">Contact</span><span lang="zh">联系</span></a>
+        </nav>
+        <div class="tools">
+          <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">中</button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="proj-main alf-report">
+      <div class="wrap">
+        <a class="crumbs" href="../index.html#projects">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+          <span lang="en">All projects</span><span lang="zh">全部项目</span>
+        </a>
+
+        <header class="case-intro">
+          <div class="case-heading">
+            <p class="proj-kicker">Qwen2.5-1.5B-Instruct · SFT + DPO</p>
+            <h1 class="proj-title"><span lang="en">ALFWorld · Embodied agent post-training</span><span lang="zh">ALFWorld 具身 Agent 后训练</span></h1>
+          </div>
+          <figure class="case-lead">
+            <div class="alf-demo">
+              <video controls muted playsinline preload="metadata" poster="../assets/img/covers/alf-9.jpg" src="../assets/video/alfworld-example.mp4" aria-describedby="demo-caption"></video>
+              <div class="alf-scenes" hidden>
+                <button type="button" data-time="7"><span lang="zh">取番茄</span><span lang="en">Pick up</span><code>take tomato 1 from fridge 1</code></button>
+                <button type="button" data-time="21"><span lang="zh">在水槽清洗</span><span lang="en">Wash</span><code>clean tomato 1 with sinkbasin 1</code></button>
+                <button type="button" data-time="34"><span lang="zh">放到台面</span><span lang="en">Place</span><code>put tomato 1 in/on countertop 1</code></button>
+              </div>
+            </div>
+            <figcaption id="demo-caption"><a href="https://alfworld.github.io/">ALFWorld</a> <span lang="zh">官方仿真示例，展示从冰箱取出番茄、洗净并放到台面的过程。本项目仅在 TextWorld 中用文字观测训练和评测。</span><span lang="en">official demo. The agent takes a tomato from the fridge, washes it and puts it on the counter. My training and evaluation used only text observations in TextWorld.</span> <a href="../assets/video/alfworld-example.mp4"><span lang="zh">打开视频</span><span lang="en">Open video</span></a></figcaption>
+          </figure>
+          <div class="case-summary">
+            <p class="proj-lede"><span lang="en">An agent holding a tomato can head to the counter or the sink. Only the latter helps it wash the tomato first. I trained a model on pairs of valid actions from the same state to learn which one advances the task.</span><span lang="zh">拿到番茄后，智能体可以走向台面，也可以去水槽。要完成“洗净后放到台面”的指令，先去水槽更合适。我用同一状态下的合法动作对训练模型，让它学会选择更接近目标的那一步。</span></p>
+            <div class="proj-links"><a class="btn" href="#comparison"><span lang="en">Leaderboard</span><span lang="zh">成功率对比</span></a><a class="btn btn--ghost" href="#training"><span lang="en">Training curves</span><span lang="zh">训练曲线</span></a></div>
+          </div>
+        </header>
+        <section class="proj-sec">
+          <header class="proj-sec__head"><h2><span lang="en">15 more tasks completed in 274 episodes</span><span lang="zh">274 局评测中多完成了 15 局</span></h2></header>
+          <table class="depth-results">
+            <caption><span lang="en">30-step limit · 82.1% → 87.6%</span><span lang="zh">每局最多 30 步 · 成功率 82.1% → 87.6%</span></caption>
+            <thead><tr><th scope="col"><span lang="en">Validation split</span><span lang="zh">验证集</span></th><th scope="col">SFT</th><th scope="col">SFT + DPO</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span lang="en">Seen</span><span lang="zh">已见场景</span></th><td>117/140</td><td>121/140</td></tr>
+              <tr><th scope="row"><span lang="en">Unseen</span><span lang="zh">未见场景</span></th><td>108/134</td><td>119/134</td></tr>
+              <tr><th scope="row"><span lang="en">Combined</span><span lang="zh">合计</span></th><td>225/274</td><td>240/274</td></tr>
+            </tbody>
+          </table>
+          <div class="proj-sec__body">
+            <p><span lang="en">Eleven of the 15 additional successes came from unseen environments. Success there rose from 80.6% to 88.8%. Across both splits, success rose by 5.5 percentage points.</span><span lang="zh">其中 11 局来自未见场景，该组成功率从 80.6% 提升至 88.8%。两组合并后，任务成功率提高了 5.5 个百分点。</span></p>
+          </div>
+        </section>
+        <section class="proj-sec" id="comparison">
+          <header class="proj-sec__head"><h2><span lang="en">ALFWorld · Leaderboard</span><span lang="zh">ALFWorld · 成功率对比</span></h2></header>
+          <p><span lang="zh">Qwen2.5-Instruct，每局最多 30 步。已见场景 140 局，未见场景 134 局。不同研究的训练数据和解码设置有差异。</span><span lang="en">Qwen2.5-Instruct, 30 steps per episode. The splits contain 140 seen and 134 unseen episodes. Training data and decoding vary across studies.</span></p>
+          <div class="alf-tools" hidden>
+            <div role="group" aria-label="Model size / 参数量">
+              <button data-size="1.5B" aria-pressed="true">1.5B</button><button data-size="7B" aria-pressed="false">7B</button><button data-size="all" aria-pressed="false"><span lang="zh">全部</span><span lang="en">All</span></button>
+            </div>
+            <div role="group" aria-label="Success rate / 成功率">
+              <button data-col="3" aria-pressed="true"><span lang="zh">未见</span><span lang="en">Unseen</span></button><button data-col="2" aria-pressed="false"><span lang="zh">已见</span><span lang="en">Seen</span></button>
+              <button data-sort><span lang="zh">降序</span><span lang="en">High first</span> ↓</button>
+            </div>
+          </div>
+          <table class="alf-table" id="scores">
+            <thead><tr><th scope="col"><span lang="en">Method</span><span lang="zh">方法</span></th><th scope="col"><span lang="zh">参数量</span><span lang="en">Size</span></th><th scope="col"><span lang="en">Seen</span><span lang="zh">已见成功率</span></th><th scope="col"><span lang="en">Unseen</span><span lang="zh">未见成功率</span></th></tr></thead>
+            <tbody>
+              <tr class="ours"><th scope="row"><span lang="en">This work</span><span lang="zh">本项目</span> · SFT + DPO</th><td>1.5B</td><td>86.4%</td><td>88.8%</td></tr>
+              <tr class="ours"><th scope="row"><span lang="en">This work</span><span lang="zh">本项目</span> · SFT</th><td>1.5B</td><td>83.6%</td><td>80.6%</td></tr>
+              <tr><th scope="row">HPL · Fixed-N(3)</th><td>1.5B</td><td>69.52%</td><td>74.38%</td></tr>
+              <tr><th scope="row">HPL · Semantic</th><td>1.5B</td><td>72.86%</td><td>74.13%</td></tr>
+              <tr><th scope="row">IPR</th><td>1.5B</td><td>65.24%</td><td>66.67%</td></tr>
+              <tr><th scope="row">HPL · Fixed-K(3)</th><td>1.5B</td><td>70.48%</td><td>66.42%</td></tr>
+              <tr><th scope="row">ETO</th><td>1.5B</td><td>65.48%</td><td>66.42%</td></tr>
+              <tr><th scope="row">HPL · Uncertainty</th><td>1.5B</td><td>74.53%</td><td>64.18%</td></tr>
+              <tr><th scope="row">RFT</th><td>1.5B</td><td>61.19%</td><td>60.95%</td></tr>
+              <tr><th scope="row">SFT</th><td>1.5B</td><td>60.95%</td><td>57.96%</td></tr>
+              <tr><th scope="row">HPL · Semantic</th><td>7B</td><td>82.62%</td><td>84.08%</td></tr>
+              <tr><th scope="row">HPL · Uncertainty</th><td>7B</td><td>83.10%</td><td>83.33%</td></tr>
+              <tr><th scope="row">HPL · Fixed-N(3)</th><td>7B</td><td>78.33%</td><td>78.86%</td></tr>
+              <tr><th scope="row">HPL · Fixed-K(3)</th><td>7B</td><td>85.71%</td><td>78.61%</td></tr>
+              <tr><th scope="row">IPR</th><td>7B</td><td>73.10%</td><td>78.11%</td></tr>
+              <tr><th scope="row">ETO</th><td>7B</td><td>72.62%</td><td>77.86%</td></tr>
+              <tr><th scope="row">SFT</th><td>7B</td><td>67.62%</td><td>73.63%</td></tr>
+              <tr><th scope="row">RFT</th><td>7B</td><td>71.43%</td><td>72.63%</td></tr>
+            </tbody>
+          </table>
+          <p class="alf-source"><span lang="en">Entries marked “This work” are single 1.5B runs. All other rows are three-seed means reported by Gao et al. in HPL.</span><span lang="zh">标有“本项目”的两项为 1.5B 单次评测。其余为 Gao 等人在 HPL 中报告的三个随机种子的均值。</span> <a href="https://arxiv.org/pdf/2510.03253#page=8"><span lang="en">Table 1 ↗</span><span lang="zh">论文表 1 ↗</span></a></p>
+          <h3><span lang="en">50 steps · This project</span><span lang="zh">50 步 · 本项目复测</span></h3>
+          <table class="alf-table">
+            <thead><tr><th scope="col"><span lang="en">Method</span><span lang="zh">方法</span></th><th scope="col"><span lang="en">Seen</span><span lang="zh">已见</span></th><th scope="col"><span lang="en">Unseen</span><span lang="zh">未见</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span lang="en">Episode average</span><span lang="zh">按局平均</span></th><td>89.3%</td><td>91.0%</td></tr>
+              <tr><th scope="row"><span lang="en">Task-type average</span><span lang="zh">按任务类型平均</span></th><td>90.7%</td><td>90.3%</td></tr>
+            </tbody>
+          </table>
+          <p><span lang="en">Same DPO checkpoint, greedy decoding. Each episode has equal weight in the first row. In the second, each of the six task types has equal weight. On seen tasks, SFT alone reached 87.9% by episode, leaving a 1.4-point gain for DPO.</span><span lang="zh">相同 DPO 模型采用贪心解码。第一行给每局相同权重，第二行给六种任务类型相同权重。50 步下，SFT 在已见场景按局平均为 87.9%，加入 DPO 后提高 1.4 个百分点。</span></p>
+          <details>
+            <summary><span lang="en">ECPO · Six task types</span><span lang="zh">ECPO · 六类任务汇总</span></summary>
+            <p class="alf-source"><span lang="en">Results from the ECPO paper under its own evaluation protocol.</span><span lang="zh">按 ECPO 论文的评测设置列出，保留原表报告的波动范围。</span> <a href="https://arxiv.org/pdf/2606.05885#page=7"><span lang="en">Table 1 ↗</span><span lang="zh">论文表 1 ↗</span></a></p>
+          <table class="alf-table">
+            <thead><tr><th scope="col"><span lang="en">Method</span><span lang="zh">方法</span></th><th scope="col"><span lang="en">Success (%)</span><span lang="zh">成功率（%）</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ECPO</th><td>92.7 ± 0.7</td></tr>
+              <tr><th scope="row">GiGPO</th><td>87.5 ± 0.6</td></tr>
+              <tr><th scope="row">GRPO</th><td>72.8 ± 3.6</td></tr>
+              <tr><th scope="row">RLOO</th><td>69.7 ± 2.5</td></tr>
+              <tr><th scope="row">PPO</th><td>54.4 ± 3.1</td></tr>
+              <tr><th scope="row">Reflexion</th><td>21.8</td></tr>
+              <tr><th scope="row">ReAct</th><td>12.8</td></tr>
+              <tr><th scope="row">Prompting</th><td>4.1</td></tr>
+            </tbody>
+          </table>
+          </details>
+          <details>
+            <summary><span lang="en">ETRO · 15 turns, unseen</span><span lang="zh">ETRO · 15 轮未见场景</span></summary>
+            <p class="alf-source"><span lang="en">134 unseen tasks under a 15-turn limit.</span><span lang="zh">在 134 个未见任务上评测，每局最多交互 15 轮。</span> <a href="https://arxiv.org/pdf/2610.23048#page=5"><span lang="en">Table 1 ↗</span><span lang="zh">论文表 1 ↗</span></a></p>
+          <table class="alf-table">
+            <thead><tr><th scope="col"><span lang="en">Method</span><span lang="zh">方法</span></th><th scope="col"><span lang="en">Success (%)</span><span lang="zh">成功率（%）</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ETRO</th><td>79.1</td></tr>
+              <tr><th scope="row">ICSD</th><td>73.4</td></tr>
+              <tr><th scope="row">SDAR</th><td>72.7</td></tr>
+              <tr><th scope="row">GRPO + OPSD</th><td>71.1</td></tr>
+              <tr><th scope="row">Skill-SD</th><td>68.0</td></tr>
+              <tr><th scope="row">RLSD</th><td>67.2</td></tr>
+              <tr><th scope="row">GRPO</th><td>65.7</td></tr>
+            </tbody>
+          </table>
+          </details>
+        </section>
+        <section class="proj-sec" id="training">
+          <header class="proj-sec__head"><h2><span lang="en">From demonstrations to action preferences</span><span lang="zh">从专家示范到动作偏好</span></h2></header>
+          <div class="proj-sec__body">
+            <p><span lang="en">I aligned each expert action with the legal actions available before execution. Using the list returned after execution had paired actions with the wrong state.</span><span lang="zh">我先校正了轨迹中错位的合法动作列表。原先记录的是执行动作后的列表，训练时却要从执行前的列表中选动作。修复后，逐步校验专家动作是否属于当前状态的合法集合。</span></p>
+            <p><span lang="en">For supervised fine-tuning (SFT), I used 2,702 expert trajectories and trained for 3,200 steps. Each decision used the task, six steps of history, the observation and the available actions.</span><span lang="zh">监督微调（SFT）使用 2,702 条专家轨迹，训练 3,200 步。每次决策的输入包括任务、最近六步历史、当前观测和合法动作列表。</span></p>
+            <p><span lang="en">For direct preference optimization (DPO), I sampled another legal action from the model at an expert state. The expert action was preferred over the alternative. This produced 4,604 training pairs.</span><span lang="zh">直接偏好优化（DPO）阶段，我在专家到达的状态下让模型采样另一个合法动作，将专家动作作为优选项，模型动作作为对照项，构造了 4,604 对训练样本。</span></p>
+          </div>
+          <div class="alf-plots"><figure>
+              <figcaption><span lang="en">SFT steps · Seen success</span><span lang="zh">SFT 训练步数 · 已见场景成功率</span></figcaption>
+              <svg viewBox="0 0 384 196" role="img" aria-label="800: 62.9%, 1600: 71.4%, 2400: 74.3%, 3200: 83.6%, 4000: 82.1%, 4870: 82.1%">
+                <path d="M39 158.0H361" stroke="var(--line-strong)"/><text x="30" y="162.0" text-anchor="end">60%</text><path d="M39 119.3H361" stroke="var(--line-strong)"/><text x="30" y="123.3" text-anchor="end">70%</text><path d="M39 80.7H361" stroke="var(--line-strong)"/><text x="30" y="84.7" text-anchor="end">80%</text><path d="M39 42.0H361" stroke="var(--line-strong)"/><text x="30" y="46.0" text-anchor="end">90%</text>
+                <polyline points="42.0,146.8 102.3,113.9 162.7,102.7 223.0,66.7 283.4,72.5 349.0,72.5" stroke="currentColor" fill="none" stroke-width="3"/>
+                <g transform="translate(42.0 146.8)"><circle r="4.5"/><text y="-11">62.9%</text></g><text x="42.0" y="181">800</text><g transform="translate(102.3 113.9)"><circle r="4.5"/><text y="-11">71.4%</text></g><text x="102.3" y="181">1,600</text><g transform="translate(162.7 102.7)"><circle r="4.5"/><text y="-11">74.3%</text></g><text x="162.7" y="181">2,400</text><g transform="translate(223.0 66.7)"><circle r="4.5"/><text y="-11">83.6%</text></g><text x="223.0" y="181">3,200</text><g transform="translate(283.4 72.5)"><circle r="4.5"/><text y="-11">82.1%</text></g><text x="283.4" y="181">4,000</text><g transform="translate(349.0 72.5)"><circle r="4.5"/><text y="-11">82.1%</text></g><text x="349.0" y="181">4,870</text>
+              </svg>
+              <p><span lang="en">The 3,200-step checkpoint reached 83.6%. Two later checkpoints both scored 82.1%.</span><span lang="zh">第 3,200 步达到 83.6%，之后两个检查点均为 82.1%。</span></p>
+            </figure><figure>
+              <figcaption><span lang="en">DPO pairs · Combined success</span><span lang="zh">DPO 偏好对数 · 合并成功率</span></figcaption>
+              <svg viewBox="0 0 384 196" role="img" aria-label="0: 82.1%, 1420: 84.7%, 4604: 87.6%, 10376: 87.6%">
+                <path d="M39 158.0H361" stroke="var(--line-strong)"/><text x="30" y="162.0" text-anchor="end">80%</text><path d="M39 100.0H361" stroke="var(--line-strong)"/><text x="30" y="104.0" text-anchor="end">85%</text><path d="M39 42.0H361" stroke="var(--line-strong)"/><text x="30" y="46.0" text-anchor="end">90%</text>
+                <polyline points="42.0,133.6 84.0,103.5 178.2,69.8 349.0,69.8" stroke="currentColor" fill="none" stroke-width="3"/>
+                <g transform="translate(42.0 133.6)"><circle r="4.5"/><text y="-11">82.1%</text></g><text x="42.0" y="181">0</text><g transform="translate(84.0 103.5)"><circle r="4.5"/><text y="-11">84.7%</text></g><text x="84.0" y="181">1,420</text><g transform="translate(178.2 69.8)"><circle r="4.5"/><text y="-11">87.6%</text></g><text x="178.2" y="181">4,604</text><g transform="translate(349.0 69.8)"><circle r="4.5"/><text y="-11">87.6%</text></g><text x="349.0" y="181">10,376</text>
+              </svg>
+              <p><span lang="en">Both 4,604 and 10,376 pairs yielded 240 successes in 274 episodes.</span><span lang="zh">4,604 对和 10,376 对的结果相同，均完成 274 局中的 240 局。</span></p>
+            </figure></div>
+        </section>
+        <nav class="proj-nav"><a href="../index.html#projects"><span lang="en">All projects</span><span lang="zh">全部项目</span></a><a href="agentic-vln.html"><span lang="en">Long-horizon navigation</span><span lang="zh">长程具身导航</span></a></nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Yike Wu</span>
+        <span class="mono">
+          <span lang="en">Designed &amp; hand-coded · static, no trackers</span>
+          <span lang="zh">手工设计手写代码 · 纯静态，无追踪</span>
+        </span>
+        <a class="mono" href="../index.html#contact" style="letter-spacing: 0.1em; color: var(--ink-3)">
+          <span lang="en">Contact</span><span lang="zh">联系</span>
+        </a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="../assets/js/alfworld.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

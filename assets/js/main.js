@@ -532,10 +532,21 @@
   var BIB = {
     wu2026airground:
       "@inproceedings{wu2026airground,\n" +
-      "  title     = {Air-Ground Robotic Collaborative Reconstruction by Cross-View Depth Completion in Large-Scale Environment},\n" +
-      "  author    = {Wu, Yike},\n" +
-      "  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n" +
-      "  year      = {2026}\n" +
+      "  title     = {Air-Ground Robotic Collaborative Reconstruction by Cross-View Depth Completion In Large-Scale Environment},\n" +
+      "  author    = {Wu, Yike and Huang, Jidong and Liu, Xiao and Li, Yuwei and Wang, Jiancheng and Chen, Haoyao},\n" +
+      "  booktitle = {2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n" +
+      "  pages     = {12664--12670},\n" +
+      "  year      = {2026},\n" +
+      "  doi       = {10.1109/IROS61738.2026.11776065}\n" +
+      "}",
+    li2026marsupial:
+      "@inproceedings{li2026marsupial,\n" +
+      "  title     = {Safe and Efficient Motion Planning for An Aerial-Ground Marsupial System},\n" +
+      "  author    = {Li, Yuwei and Huang, Jidong and Wu, Yike and Wu, Yiwei and Wang, Yifei and Qin, Manting and Chen, Haoyao},\n" +
+      "  booktitle = {2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n" +
+      "  pages     = {15256--15263},\n" +
+      "  year      = {2026},\n" +
+      "  doi       = {10.1109/IROS61738.2026.11776332}\n" +
       "}",
     hua2026informative:
       "@article{hua2026informative,\n" +

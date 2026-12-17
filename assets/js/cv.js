@@ -24,7 +24,7 @@
   }
 
   const submissions = document.querySelector("#publications .submitted-papers");
-  if (submissions) document.getElementById("cvPapers").after(submissions.cloneNode(true));
+  if (submissions) document.getElementById("cvPapers").append(submissions.cloneNode(true));
 
   const trigger = document.getElementById("openCV");
   trigger.removeAttribute("download");
